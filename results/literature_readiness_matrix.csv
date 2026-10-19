@@ -1,0 +1,16 @@
+Study,RefKey,Environment,D1_Measurement,D2_ModelEval,D3_FaultRecovery,D4_ResourceBudget,D5_LifecycleTCO,D6_Traceability,Notes
+Mohd Jais et al. (2024),jais2024,Tank (Seabass),3,2,0,1,1,2,3-mo low-cost vs. reference sensor regression
+Malandrakis (2025),malandrakis2025,RAS,2,0,1,2,2,3,1-mo cost-effective RAS monitoring & cloud alert
+Nuangpirom et al. (2025),nuangpirom2025,Pond (Tilapia),1,3,1,2,1,2,ESP32 edge ML DO prediction (MLR/DTR/RFR)
+Shi et al. (2018),shi2018,Pond WSN,2,2,1,1,0,1,Multi-sensor support-degree data fusion
+Gao et al. (2019),gao2019,Freshwater Pond,2,2,1,1,1,1,IoT DO forecasting + equipment control workflow
+Chen et al. (2022),chen2022,Fish Farm,1,1,0,1,1,1,Wireless water-quality sensing & server display
+Yang et al. (2024),yang2024,Factory RAS,2,3,1,1,2,1,Deep learning precise aeration vs. manual/threshold
+Li et al. (2024),li2024,Inland Fishpond,2,3,1,1,1,2,WRF weather model + IoT cold-snap warning
+Mindara et al. (2025),mindara2025,Pond / Lab,2,1,0,1,0,1,Two-point DO calibration & 6-point comparison
+Fernandes et al. (2025),fernandes2025,Aquatic Probe,2,0,1,2,2,3,Open-hardware multiparametric aquatic probe
+Quevy et al. (2023),quevy2023,Autonomous Buoy,2,0,2,3,2,3,Long-term low-cost buoy with power profiling
+Hassan et al. (2019),hassan2019,Marine Pen,2,0,2,2,1,2,Acoustic fish telemetry + LoRaWAN link testing
+Wang et al. (2026),wang2026,Marine Vision,1,3,0,3,0,2,Edge sick-fish visual detection benchmark
+Slongo et al. (2024),slongo2024,Controlled Bench,3,1,0,1,2,2,19 low-cost water sensors vs. reference probe
+Samuelsson et al. (2019),samuelsson2019,Wastewater DO,3,2,2,1,1,2,Active fault detection in fouled DO probes

@@ -1,0 +1,2233 @@
+{
+  "ar_model": {
+    "clean_holdout_mae_mg_l": 0.3395,
+    "clean_holdout_rmse_mg_l": 0.4214,
+    "n_train": 7462,
+    "n_holdout": 1148,
+    "coefficients": [
+      0.36741,
+      1.02906,
+      0.19343,
+      -0.29279,
+      0.1677,
+      -0.58295,
+      1.0813
+    ]
+  },
+  "loss_weights_usd": {
+    "per_mg_l_h_below_3": 1.5,
+    "per_kwh": 0.12,
+    "per_switch": 0.04
+  },
+  "cleaning_days_main": 14.0,
+  "design_notes": [
+    "Common random numbers across policies.",
+    "Identical cleaning calendar. The gate does not trigger extra cleaning.",
+    "Forecast features exclude latent bias.",
+    "Plant K_aer is perturbed by \u00b115% around 0.52/h; the gate uses 0.52/h.",
+    "The 7-day and 14-day points use N=200. Other cleaning cadences on Figure 3(c) use N=80."
+  ],
+  "positive": {
+    "policies": {
+      "cloud_ar": {
+        "hypoxia_hours_mean": 14.38,
+        "hypoxia_hours_sd": 8.51,
+        "hypoxia_episodes_mean": 6.55,
+        "hypoxia_episodes_sd": 2.96,
+        "severity_mg_l_h_mean": 4.77,
+        "severity_mg_l_h_sd": 4.48,
+        "false_aer_hours_mean": 2.08,
+        "false_aer_hours_sd": 4.06,
+        "energy_kwh_mean": 38.02,
+        "energy_kwh_sd": 14.08,
+        "switches_mean": 26.0,
+        "switches_sd": 6.8,
+        "loss_usd_mean": 12.76,
+        "loss_usd_sd": 7.07,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "naive_edge_ar": {
+        "hypoxia_hours_mean": 20.37,
+        "hypoxia_hours_sd": 11.39,
+        "hypoxia_episodes_mean": 10.22,
+        "hypoxia_episodes_sd": 4.74,
+        "severity_mg_l_h_mean": 4.28,
+        "severity_mg_l_h_sd": 3.04,
+        "false_aer_hours_mean": 0.0,
+        "false_aer_hours_sd": 0.0,
+        "energy_kwh_mean": 22.94,
+        "energy_kwh_sd": 6.39,
+        "switches_mean": 49.66,
+        "switches_sd": 13.93,
+        "loss_usd_mean": 11.16,
+        "loss_usd_sd": 4.9,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "local_threshold": {
+        "hypoxia_hours_mean": 15.43,
+        "hypoxia_hours_sd": 7.14,
+        "hypoxia_episodes_mean": 7.73,
+        "hypoxia_episodes_sd": 3.05,
+        "severity_mg_l_h_mean": 4.11,
+        "severity_mg_l_h_sd": 2.27,
+        "false_aer_hours_mean": 0.0,
+        "false_aer_hours_sd": 0.0,
+        "energy_kwh_mean": 32.81,
+        "energy_kwh_sd": 8.73,
+        "switches_mean": 22.95,
+        "switches_sd": 6.03,
+        "loss_usd_mean": 11.02,
+        "loss_usd_sd": 3.95,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "ident_pulse": {
+        "hypoxia_hours_mean": 12.24,
+        "hypoxia_hours_sd": 5.32,
+        "hypoxia_episodes_mean": 5.95,
+        "hypoxia_episodes_sd": 2.14,
+        "severity_mg_l_h_mean": 3.5,
+        "severity_mg_l_h_sd": 1.91,
+        "false_aer_hours_mean": 2.38,
+        "false_aer_hours_sd": 1.33,
+        "energy_kwh_mean": 53.57,
+        "energy_kwh_sd": 7.17,
+        "switches_mean": 37.69,
+        "switches_sd": 4.8,
+        "loss_usd_mean": 13.18,
+        "loss_usd_sd": 3.22,
+        "diag_hours_mean": 12.5,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": 0.67,
+        "bias_track_corr_sd": 0.22
+      },
+      "proposed": {
+        "hypoxia_hours_mean": 2.57,
+        "hypoxia_hours_sd": 3.24,
+        "hypoxia_episodes_mean": 2.17,
+        "hypoxia_episodes_sd": 2.02,
+        "severity_mg_l_h_mean": 0.41,
+        "severity_mg_l_h_sd": 0.71,
+        "false_aer_hours_mean": 4.81,
+        "false_aer_hours_sd": 3.98,
+        "energy_kwh_mean": 66.16,
+        "energy_kwh_sd": 12.09,
+        "switches_mean": 47.03,
+        "switches_sd": 8.15,
+        "loss_usd_mean": 10.44,
+        "loss_usd_sd": 1.9,
+        "diag_hours_mean": 12.5,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": 0.7,
+        "bias_track_corr_sd": 0.19
+      }
+    },
+    "paired_minus_hysteresis": {
+      "cloud_ar": {
+        "hypoxia_hours": {
+          "mean": -1.05,
+          "sd": 6.14,
+          "ci95_low": -1.9,
+          "ci95_high": -0.19,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 2.08,
+          "sd": 4.06,
+          "ci95_low": 1.52,
+          "ci95_high": 2.65,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": 5.22,
+          "sd": 9.16,
+          "ci95_low": 3.95,
+          "ci95_high": 6.49,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": 1.74,
+          "sd": 5.96,
+          "ci95_low": 0.91,
+          "ci95_high": 2.56,
+          "n": 200
+        }
+      },
+      "naive_edge_ar": {
+        "hypoxia_hours": {
+          "mean": 4.94,
+          "sd": 6.28,
+          "ci95_low": 4.07,
+          "ci95_high": 5.82,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": -9.87,
+          "sd": 3.03,
+          "ci95_low": -10.29,
+          "ci95_high": -9.44,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": 0.14,
+          "sd": 2.46,
+          "ci95_low": -0.2,
+          "ci95_high": 0.48,
+          "n": 200
+        }
+      },
+      "ident_pulse": {
+        "hypoxia_hours": {
+          "mean": -3.19,
+          "sd": 4.03,
+          "ci95_low": -3.75,
+          "ci95_high": -2.63,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 2.38,
+          "sd": 1.33,
+          "ci95_low": 2.2,
+          "ci95_high": 2.57,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": 20.76,
+          "sd": 3.13,
+          "ci95_low": 20.33,
+          "ci95_high": 21.2,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": 2.16,
+          "sd": 1.69,
+          "ci95_low": 1.92,
+          "ci95_high": 2.39,
+          "n": 200
+        }
+      },
+      "proposed": {
+        "hypoxia_hours": {
+          "mean": -12.86,
+          "sd": 6.42,
+          "ci95_low": -13.75,
+          "ci95_high": -11.97,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 4.81,
+          "sd": 3.98,
+          "ci95_low": 4.26,
+          "ci95_high": 5.36,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": 33.36,
+          "sd": 10.68,
+          "ci95_low": 31.88,
+          "ci95_high": 34.84,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": -0.58,
+          "sd": 3.22,
+          "ci95_low": -1.03,
+          "ci95_high": -0.14,
+          "n": 200
+        }
+      }
+    }
+  },
+  "negative": {
+    "policies": {
+      "cloud_ar": {
+        "hypoxia_hours_mean": 0.56,
+        "hypoxia_hours_sd": 1.56,
+        "hypoxia_episodes_mean": 0.25,
+        "hypoxia_episodes_sd": 0.52,
+        "severity_mg_l_h_mean": 0.21,
+        "severity_mg_l_h_sd": 0.85,
+        "false_aer_hours_mean": 54.11,
+        "false_aer_hours_sd": 12.01,
+        "energy_kwh_mean": 169.84,
+        "energy_kwh_sd": 30.33,
+        "switches_mean": 60.3,
+        "switches_sd": 7.55,
+        "loss_usd_mean": 23.11,
+        "loss_usd_sd": 4.15,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "naive_edge_ar": {
+        "hypoxia_hours_mean": 0.0,
+        "hypoxia_hours_sd": 0.0,
+        "hypoxia_episodes_mean": 0.0,
+        "hypoxia_episodes_sd": 0.0,
+        "severity_mg_l_h_mean": 0.0,
+        "severity_mg_l_h_sd": 0.0,
+        "false_aer_hours_mean": 14.03,
+        "false_aer_hours_sd": 5.33,
+        "energy_kwh_mean": 94.04,
+        "energy_kwh_sd": 17.34,
+        "switches_mean": 161.82,
+        "switches_sd": 26.42,
+        "loss_usd_mean": 17.76,
+        "loss_usd_sd": 3.02,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "local_threshold": {
+        "hypoxia_hours_mean": 0.0,
+        "hypoxia_hours_sd": 0.0,
+        "hypoxia_episodes_mean": 0.0,
+        "hypoxia_episodes_sd": 0.0,
+        "severity_mg_l_h_mean": 0.0,
+        "severity_mg_l_h_sd": 0.0,
+        "false_aer_hours_mean": 43.12,
+        "false_aer_hours_sd": 7.51,
+        "energy_kwh_mean": 154.08,
+        "energy_kwh_sd": 23.15,
+        "switches_mean": 59.97,
+        "switches_sd": 6.67,
+        "loss_usd_mean": 20.89,
+        "loss_usd_sd": 2.98,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "ident_pulse": {
+        "hypoxia_hours_mean": 0.0,
+        "hypoxia_hours_sd": 0.0,
+        "hypoxia_episodes_mean": 0.0,
+        "hypoxia_episodes_sd": 0.0,
+        "severity_mg_l_h_mean": 0.0,
+        "severity_mg_l_h_sd": 0.0,
+        "false_aer_hours_mean": 47.59,
+        "false_aer_hours_sd": 7.39,
+        "energy_kwh_mean": 161.04,
+        "energy_kwh_sd": 22.15,
+        "switches_mean": 65.12,
+        "switches_sd": 5.43,
+        "loss_usd_mean": 21.93,
+        "loss_usd_sd": 2.81,
+        "diag_hours_mean": 12.5,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": 0.91,
+        "bias_track_corr_sd": 0.03
+      },
+      "proposed": {
+        "hypoxia_hours_mean": 0.0,
+        "hypoxia_hours_sd": 0.0,
+        "hypoxia_episodes_mean": 0.0,
+        "hypoxia_episodes_sd": 0.0,
+        "severity_mg_l_h_mean": 0.0,
+        "severity_mg_l_h_sd": 0.0,
+        "false_aer_hours_mean": 20.17,
+        "false_aer_hours_sd": 4.13,
+        "energy_kwh_mean": 112.3,
+        "energy_kwh_sd": 15.73,
+        "switches_mean": 62.9,
+        "switches_sd": 7.4,
+        "loss_usd_mean": 15.99,
+        "loss_usd_sd": 2.14,
+        "diag_hours_mean": 12.5,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": 0.91,
+        "bias_track_corr_sd": 0.03
+      }
+    },
+    "paired_minus_hysteresis": {
+      "cloud_ar": {
+        "hypoxia_hours": {
+          "mean": 0.56,
+          "sd": 1.56,
+          "ci95_low": 0.34,
+          "ci95_high": 0.78,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 10.99,
+          "sd": 7.91,
+          "ci95_low": 9.89,
+          "ci95_high": 12.08,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": 15.76,
+          "sd": 16.41,
+          "ci95_low": 13.49,
+          "ci95_high": 18.04,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": 2.22,
+          "sd": 2.46,
+          "ci95_low": 1.88,
+          "ci95_high": 2.56,
+          "n": 200
+        }
+      },
+      "naive_edge_ar": {
+        "hypoxia_hours": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": -29.09,
+          "sd": 3.99,
+          "ci95_low": -29.65,
+          "ci95_high": -28.54,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": -60.04,
+          "sd": 7.34,
+          "ci95_low": -61.06,
+          "ci95_high": -59.02,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": -3.13,
+          "sd": 0.75,
+          "ci95_low": -3.24,
+          "ci95_high": -3.03,
+          "n": 200
+        }
+      },
+      "ident_pulse": {
+        "hypoxia_hours": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 4.47,
+          "sd": 1.8,
+          "ci95_low": 4.22,
+          "ci95_high": 4.72,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": 6.96,
+          "sd": 3.81,
+          "ci95_low": 6.44,
+          "ci95_high": 7.49,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": 1.04,
+          "sd": 0.55,
+          "ci95_low": 0.97,
+          "ci95_high": 1.12,
+          "n": 200
+        }
+      },
+      "proposed": {
+        "hypoxia_hours": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": -22.95,
+          "sd": 6.4,
+          "ci95_low": -23.84,
+          "ci95_high": -22.07,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": -41.78,
+          "sd": 10.63,
+          "ci95_low": -43.25,
+          "ci95_high": -40.31,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": -4.9,
+          "sd": 1.33,
+          "ci95_low": -5.08,
+          "ci95_high": -4.71,
+          "n": 200
+        }
+      }
+    }
+  },
+  "mixed": {
+    "policies": {
+      "cloud_ar": {
+        "hypoxia_hours_mean": 7.62,
+        "hypoxia_hours_sd": 9.03,
+        "hypoxia_episodes_mean": 3.38,
+        "hypoxia_episodes_sd": 3.85,
+        "severity_mg_l_h_mean": 2.39,
+        "severity_mg_l_h_sd": 3.65,
+        "false_aer_hours_mean": 27.95,
+        "false_aer_hours_sd": 27.91,
+        "energy_kwh_mean": 104.01,
+        "energy_kwh_sd": 70.82,
+        "switches_mean": 43.59,
+        "switches_sd": 18.31,
+        "loss_usd_mean": 17.8,
+        "loss_usd_sd": 7.73,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "naive_edge_ar": {
+        "hypoxia_hours_mean": 9.99,
+        "hypoxia_hours_sd": 13.06,
+        "hypoxia_episodes_mean": 5.14,
+        "hypoxia_episodes_sd": 6.23,
+        "severity_mg_l_h_mean": 2.02,
+        "severity_mg_l_h_sd": 3.0,
+        "false_aer_hours_mean": 6.73,
+        "false_aer_hours_sd": 7.54,
+        "energy_kwh_mean": 58.36,
+        "energy_kwh_sd": 37.84,
+        "switches_mean": 106.61,
+        "switches_sd": 60.43,
+        "loss_usd_mean": 14.31,
+        "loss_usd_sd": 5.54,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "local_threshold": {
+        "hypoxia_hours_mean": 7.92,
+        "hypoxia_hours_sd": 9.87,
+        "hypoxia_episodes_mean": 3.94,
+        "hypoxia_episodes_sd": 4.62,
+        "severity_mg_l_h_mean": 2.08,
+        "severity_mg_l_h_sd": 2.77,
+        "false_aer_hours_mean": 21.47,
+        "false_aer_hours_sd": 22.29,
+        "energy_kwh_mean": 93.7,
+        "energy_kwh_sd": 63.42,
+        "switches_mean": 41.74,
+        "switches_sd": 19.21,
+        "loss_usd_mean": 16.03,
+        "loss_usd_sd": 6.24,
+        "diag_hours_mean": 0.0,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": null,
+        "bias_track_corr_sd": 0.0
+      },
+      "ident_pulse": {
+        "hypoxia_hours_mean": 5.79,
+        "hypoxia_hours_sd": 7.01,
+        "hypoxia_episodes_mean": 3.0,
+        "hypoxia_episodes_sd": 3.45,
+        "severity_mg_l_h_mean": 1.64,
+        "severity_mg_l_h_sd": 2.19,
+        "false_aer_hours_mean": 24.75,
+        "false_aer_hours_sd": 23.16,
+        "energy_kwh_mean": 107.17,
+        "energy_kwh_sd": 56.61,
+        "switches_mean": 51.27,
+        "switches_sd": 14.26,
+        "loss_usd_mean": 17.38,
+        "loss_usd_sd": 5.6,
+        "diag_hours_mean": 12.5,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": 0.79,
+        "bias_track_corr_sd": 0.2
+      },
+      "proposed": {
+        "hypoxia_hours_mean": 1.4,
+        "hypoxia_hours_sd": 3.16,
+        "hypoxia_episodes_mean": 1.04,
+        "hypoxia_episodes_sd": 1.84,
+        "severity_mg_l_h_mean": 0.26,
+        "severity_mg_l_h_sd": 0.93,
+        "false_aer_hours_mean": 12.47,
+        "false_aer_hours_sd": 8.26,
+        "energy_kwh_mean": 89.9,
+        "energy_kwh_sd": 26.6,
+        "switches_mean": 55.48,
+        "switches_sd": 11.03,
+        "loss_usd_mean": 13.39,
+        "loss_usd_sd": 3.52,
+        "diag_hours_mean": 12.5,
+        "diag_hours_sd": 0.0,
+        "bias_track_corr_mean": 0.81,
+        "bias_track_corr_sd": 0.19
+      }
+    },
+    "paired_minus_hysteresis": {
+      "cloud_ar": {
+        "hypoxia_hours": {
+          "mean": -0.3,
+          "sd": 4.12,
+          "ci95_low": -0.87,
+          "ci95_high": 0.27,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 6.49,
+          "sd": 7.62,
+          "ci95_low": 5.43,
+          "ci95_high": 7.54,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": 10.31,
+          "sd": 13.64,
+          "ci95_low": 8.42,
+          "ci95_high": 12.2,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": 1.77,
+          "sd": 4.39,
+          "ci95_low": 1.16,
+          "ci95_high": 2.38,
+          "n": 200
+        }
+      },
+      "naive_edge_ar": {
+        "hypoxia_hours": {
+          "mean": 2.07,
+          "sd": 4.34,
+          "ci95_low": 1.47,
+          "ci95_high": 2.67,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": -14.74,
+          "sd": 15.15,
+          "ci95_low": -16.84,
+          "ci95_high": -12.64,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": -35.33,
+          "sd": 26.07,
+          "ci95_low": -38.95,
+          "ci95_high": -31.72,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": -1.73,
+          "sd": 2.2,
+          "ci95_low": -2.03,
+          "ci95_high": -1.42,
+          "n": 200
+        }
+      },
+      "ident_pulse": {
+        "hypoxia_hours": {
+          "mean": -2.13,
+          "sd": 3.89,
+          "ci95_low": -2.67,
+          "ci95_high": -1.59,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": 3.28,
+          "sd": 1.77,
+          "ci95_low": 3.04,
+          "ci95_high": 3.53,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": 13.47,
+          "sd": 7.62,
+          "ci95_low": 12.42,
+          "ci95_high": 14.53,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": 1.34,
+          "sd": 1.38,
+          "ci95_low": 1.15,
+          "ci95_high": 1.53,
+          "n": 200
+        }
+      },
+      "proposed": {
+        "hypoxia_hours": {
+          "mean": -6.52,
+          "sd": 8.48,
+          "ci95_low": -7.7,
+          "ci95_high": -5.35,
+          "n": 200
+        },
+        "false_aer_hours": {
+          "mean": -9.0,
+          "sd": 15.38,
+          "ci95_low": -11.13,
+          "ci95_high": -6.86,
+          "n": 200
+        },
+        "energy_kwh": {
+          "mean": -3.79,
+          "sd": 39.88,
+          "ci95_low": -9.32,
+          "ci95_high": 1.73,
+          "n": 200
+        },
+        "loss_usd": {
+          "mean": -2.64,
+          "sd": 3.69,
+          "ci95_low": -3.15,
+          "ci95_high": -2.13,
+          "n": 200
+        }
+      }
+    }
+  },
+  "cleaning_sweep": {
+    "3": {
+      "n": 80,
+      "source": "cadence_curve",
+      "positive": {
+        "cloud_ar": {
+          "hypoxia_hours_mean": 2.54,
+          "hypoxia_hours_sd": 3.33,
+          "hypoxia_episodes_mean": 0.81,
+          "hypoxia_episodes_sd": 0.89,
+          "severity_mg_l_h_mean": 1.21,
+          "severity_mg_l_h_sd": 2.15,
+          "false_aer_hours_mean": 2.72,
+          "false_aer_hours_sd": 4.31,
+          "energy_kwh_mean": 56.95,
+          "energy_kwh_sd": 15.43,
+          "switches_mean": 40.02,
+          "switches_sd": 9.75,
+          "loss_usd_mean": 10.25,
+          "loss_usd_sd": 3.48,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours_mean": 0.0,
+          "hypoxia_hours_sd": 0.0,
+          "hypoxia_episodes_mean": 0.0,
+          "hypoxia_episodes_sd": 0.0,
+          "severity_mg_l_h_mean": 0.0,
+          "severity_mg_l_h_sd": 0.0,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 35.66,
+          "energy_kwh_sd": 8.45,
+          "switches_mean": 79.53,
+          "switches_sd": 18.23,
+          "loss_usd_mean": 7.46,
+          "loss_usd_sd": 1.69,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "local_threshold": {
+          "hypoxia_hours_mean": 0.0,
+          "hypoxia_hours_sd": 0.02,
+          "hypoxia_episodes_mean": 0.0,
+          "hypoxia_episodes_sd": 0.0,
+          "severity_mg_l_h_mean": 0.0,
+          "severity_mg_l_h_sd": 0.0,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 51.26,
+          "energy_kwh_sd": 11.89,
+          "switches_mean": 36.75,
+          "switches_sd": 8.42,
+          "loss_usd_mean": 7.62,
+          "loss_usd_sd": 1.74,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "ident_pulse": {
+          "hypoxia_hours_mean": 0.0,
+          "hypoxia_hours_sd": 0.02,
+          "hypoxia_episodes_mean": 0.0,
+          "hypoxia_episodes_sd": 0.0,
+          "severity_mg_l_h_mean": 0.0,
+          "severity_mg_l_h_sd": 0.0,
+          "false_aer_hours_mean": 2.89,
+          "false_aer_hours_sd": 1.22,
+          "energy_kwh_mean": 66.84,
+          "energy_kwh_sd": 10.02,
+          "switches_mean": 47.15,
+          "switches_sd": 6.68,
+          "loss_usd_mean": 9.91,
+          "loss_usd_sd": 1.45,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.46,
+          "bias_track_corr_sd": 0.2
+        },
+        "proposed": {
+          "hypoxia_hours_mean": 0.01,
+          "hypoxia_hours_sd": 0.07,
+          "hypoxia_episodes_mean": 0.04,
+          "hypoxia_episodes_sd": 0.19,
+          "severity_mg_l_h_mean": 0.0,
+          "severity_mg_l_h_sd": 0.0,
+          "false_aer_hours_mean": 2.91,
+          "false_aer_hours_sd": 1.19,
+          "energy_kwh_mean": 69.59,
+          "energy_kwh_sd": 10.3,
+          "switches_mean": 53.67,
+          "switches_sd": 8.0,
+          "loss_usd_mean": 10.5,
+          "loss_usd_sd": 1.54,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.5,
+          "bias_track_corr_sd": 0.2
+        }
+      },
+      "negative_false_aer": {
+        "cloud_ar": 9.77,
+        "naive_edge_ar": 0.0,
+        "local_threshold": 4.79,
+        "ident_pulse": 8.32,
+        "proposed": 8.28
+      },
+      "negative_energy": {
+        "cloud_ar": 87.96,
+        "naive_edge_ar": 51.61,
+        "local_threshold": 79.31,
+        "ident_pulse": 87.01,
+        "proposed": 88.71
+      },
+      "paired_positive_minus_hysteresis": {
+        "cloud_ar": {
+          "hypoxia_hours": {
+            "mean": 2.54,
+            "sd": 3.33,
+            "ci95_low": 1.81,
+            "ci95_high": 3.27,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 2.72,
+            "sd": 4.31,
+            "ci95_low": 1.78,
+            "ci95_high": 3.67,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 5.7,
+            "sd": 8.98,
+            "ci95_low": 3.73,
+            "ci95_high": 7.66,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 2.63,
+            "sd": 3.27,
+            "ci95_low": 1.92,
+            "ci95_high": 3.35,
+            "n": 80
+          }
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours": {
+            "mean": -0.0,
+            "sd": 0.02,
+            "ci95_low": -0.01,
+            "ci95_high": 0.0,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": -15.6,
+            "sd": 4.73,
+            "ci95_low": -16.63,
+            "ci95_high": -14.56,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": -0.16,
+            "sd": 0.47,
+            "ci95_low": -0.26,
+            "ci95_high": -0.06,
+            "n": 80
+          }
+        },
+        "ident_pulse": {
+          "hypoxia_hours": {
+            "mean": -0.0,
+            "sd": 0.03,
+            "ci95_low": -0.01,
+            "ci95_high": 0.01,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 2.89,
+            "sd": 1.22,
+            "ci95_low": 2.63,
+            "ci95_high": 3.16,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 15.59,
+            "sd": 4.02,
+            "ci95_low": 14.71,
+            "ci95_high": 16.47,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 2.29,
+            "sd": 0.61,
+            "ci95_low": 2.15,
+            "ci95_high": 2.42,
+            "n": 80
+          }
+        },
+        "proposed": {
+          "hypoxia_hours": {
+            "mean": 0.01,
+            "sd": 0.07,
+            "ci95_low": -0.0,
+            "ci95_high": 0.03,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 2.91,
+            "sd": 1.19,
+            "ci95_low": 2.65,
+            "ci95_high": 3.17,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 18.33,
+            "sd": 3.42,
+            "ci95_low": 17.58,
+            "ci95_high": 19.08,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 2.88,
+            "sd": 0.51,
+            "ci95_low": 2.77,
+            "ci95_high": 2.99,
+            "n": 80
+          }
+        }
+      }
+    },
+    "7": {
+      "n": 200,
+      "source": "operating_point",
+      "positive": {
+        "cloud_ar": {
+          "hypoxia_hours_mean": 4.5,
+          "hypoxia_hours_sd": 4.44,
+          "hypoxia_episodes_mean": 2.09,
+          "hypoxia_episodes_sd": 1.6,
+          "severity_mg_l_h_mean": 1.99,
+          "severity_mg_l_h_sd": 3.6,
+          "false_aer_hours_mean": 2.92,
+          "false_aer_hours_sd": 4.36,
+          "energy_kwh_mean": 48.74,
+          "energy_kwh_sd": 16.1,
+          "switches_mean": 32.47,
+          "switches_sd": 8.0,
+          "loss_usd_mean": 10.13,
+          "loss_usd_sd": 5.89,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours_mean": 2.27,
+          "hypoxia_hours_sd": 2.54,
+          "hypoxia_episodes_mean": 2.58,
+          "hypoxia_episodes_sd": 2.27,
+          "severity_mg_l_h_mean": 0.18,
+          "severity_mg_l_h_sd": 0.27,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 29.03,
+          "energy_kwh_sd": 7.72,
+          "switches_mean": 63.21,
+          "switches_sd": 17.64,
+          "loss_usd_mean": 6.29,
+          "loss_usd_sd": 1.72,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "local_threshold": {
+          "hypoxia_hours_mean": 3.22,
+          "hypoxia_hours_sd": 2.06,
+          "hypoxia_episodes_mean": 3.92,
+          "hypoxia_episodes_sd": 2.25,
+          "severity_mg_l_h_mean": 0.37,
+          "severity_mg_l_h_sd": 0.28,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.01,
+          "energy_kwh_mean": 42.0,
+          "energy_kwh_sd": 11.31,
+          "switches_mean": 29.47,
+          "switches_sd": 7.51,
+          "loss_usd_mean": 6.77,
+          "loss_usd_sd": 1.76,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "ident_pulse": {
+          "hypoxia_hours_mean": 2.65,
+          "hypoxia_hours_sd": 1.71,
+          "hypoxia_episodes_mean": 3.29,
+          "hypoxia_episodes_sd": 1.82,
+          "severity_mg_l_h_mean": 0.31,
+          "severity_mg_l_h_sd": 0.25,
+          "false_aer_hours_mean": 2.39,
+          "false_aer_hours_sd": 1.29,
+          "energy_kwh_mean": 59.29,
+          "energy_kwh_sd": 9.04,
+          "switches_mean": 41.45,
+          "switches_sd": 5.81,
+          "loss_usd_mean": 9.24,
+          "loss_usd_sd": 1.42,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.59,
+          "bias_track_corr_sd": 0.2
+        },
+        "proposed": {
+          "hypoxia_hours_mean": 0.39,
+          "hypoxia_hours_sd": 1.0,
+          "hypoxia_episodes_mean": 0.41,
+          "hypoxia_episodes_sd": 0.88,
+          "severity_mg_l_h_mean": 0.04,
+          "severity_mg_l_h_sd": 0.14,
+          "false_aer_hours_mean": 3.1,
+          "false_aer_hours_sd": 2.08,
+          "energy_kwh_mean": 65.54,
+          "energy_kwh_sd": 9.43,
+          "switches_mean": 48.48,
+          "switches_sd": 6.89,
+          "loss_usd_mean": 9.87,
+          "loss_usd_sd": 1.39,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.58,
+          "bias_track_corr_sd": 0.21
+        }
+      },
+      "negative_false_aer": {
+        "cloud_ar": 25.29,
+        "naive_edge_ar": 1.37,
+        "local_threshold": 17.21,
+        "ident_pulse": 21.1,
+        "proposed": 13.58
+      },
+      "negative_energy": {
+        "cloud_ar": 118.65,
+        "naive_edge_ar": 66.17,
+        "local_threshold": 105.46,
+        "ident_pulse": 112.97,
+        "proposed": 98.68
+      },
+      "paired_positive_minus_hysteresis": {
+        "cloud_ar": {
+          "hypoxia_hours": {
+            "mean": 1.28,
+            "sd": 4.39,
+            "ci95_low": 0.67,
+            "ci95_high": 1.89,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": 2.92,
+            "sd": 4.35,
+            "ci95_low": 2.31,
+            "ci95_high": 3.52,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": 6.74,
+            "sd": 9.87,
+            "ci95_low": 5.38,
+            "ci95_high": 8.11,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": 3.36,
+            "sd": 5.35,
+            "ci95_low": 2.62,
+            "ci95_high": 4.1,
+            "n": 200
+          }
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours": {
+            "mean": -0.95,
+            "sd": 1.92,
+            "ci95_low": -1.21,
+            "ci95_high": -0.68,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": -0.0,
+            "sd": 0.01,
+            "ci95_low": -0.0,
+            "ci95_high": 0.0,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": -12.97,
+            "sd": 4.55,
+            "ci95_low": -13.6,
+            "ci95_high": -12.34,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": -0.48,
+            "sd": 0.57,
+            "ci95_low": -0.56,
+            "ci95_high": -0.4,
+            "n": 200
+          }
+        },
+        "ident_pulse": {
+          "hypoxia_hours": {
+            "mean": -0.56,
+            "sd": 1.0,
+            "ci95_low": -0.7,
+            "ci95_high": -0.43,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": 2.39,
+            "sd": 1.29,
+            "ci95_low": 2.21,
+            "ci95_high": 2.57,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": 17.29,
+            "sd": 4.26,
+            "ci95_low": 16.7,
+            "ci95_high": 17.88,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": 2.47,
+            "sd": 0.69,
+            "ci95_low": 2.38,
+            "ci95_high": 2.57,
+            "n": 200
+          }
+        },
+        "proposed": {
+          "hypoxia_hours": {
+            "mean": -2.83,
+            "sd": 2.16,
+            "ci95_low": -3.13,
+            "ci95_high": -2.53,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": 3.1,
+            "sd": 2.08,
+            "ci95_low": 2.81,
+            "ci95_high": 3.38,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": 23.54,
+            "sd": 6.13,
+            "ci95_low": 22.69,
+            "ci95_high": 24.39,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": 3.1,
+            "sd": 0.92,
+            "ci95_low": 2.97,
+            "ci95_high": 3.23,
+            "n": 200
+          }
+        }
+      }
+    },
+    "10": {
+      "n": 80,
+      "source": "cadence_curve",
+      "positive": {
+        "cloud_ar": {
+          "hypoxia_hours_mean": 8.93,
+          "hypoxia_hours_sd": 6.34,
+          "hypoxia_episodes_mean": 3.94,
+          "hypoxia_episodes_sd": 2.06,
+          "severity_mg_l_h_mean": 3.28,
+          "severity_mg_l_h_sd": 3.77,
+          "false_aer_hours_mean": 1.85,
+          "false_aer_hours_sd": 3.43,
+          "energy_kwh_mean": 43.49,
+          "energy_kwh_sd": 11.51,
+          "switches_mean": 29.98,
+          "switches_sd": 6.38,
+          "loss_usd_mean": 11.34,
+          "loss_usd_sd": 5.9,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours_mean": 7.79,
+          "hypoxia_hours_sd": 6.56,
+          "hypoxia_episodes_mean": 5.44,
+          "hypoxia_episodes_sd": 3.38,
+          "severity_mg_l_h_mean": 1.04,
+          "severity_mg_l_h_sd": 1.15,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 27.91,
+          "energy_kwh_sd": 6.09,
+          "switches_mean": 58.5,
+          "switches_sd": 14.41,
+          "loss_usd_mean": 7.25,
+          "loss_usd_sd": 2.31,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "local_threshold": {
+          "hypoxia_hours_mean": 7.79,
+          "hypoxia_hours_sd": 4.63,
+          "hypoxia_episodes_mean": 6.17,
+          "hypoxia_episodes_sd": 2.73,
+          "severity_mg_l_h_mean": 1.39,
+          "severity_mg_l_h_sd": 1.01,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 38.99,
+          "energy_kwh_sd": 8.13,
+          "switches_mean": 26.88,
+          "switches_sd": 5.58,
+          "loss_usd_mean": 7.84,
+          "loss_usd_sd": 2.12,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "ident_pulse": {
+          "hypoxia_hours_mean": 6.51,
+          "hypoxia_hours_sd": 3.79,
+          "hypoxia_episodes_mean": 5.05,
+          "hypoxia_episodes_sd": 2.18,
+          "severity_mg_l_h_mean": 1.2,
+          "severity_mg_l_h_sd": 0.86,
+          "false_aer_hours_mean": 2.25,
+          "false_aer_hours_sd": 1.19,
+          "energy_kwh_mean": 58.65,
+          "energy_kwh_sd": 7.21,
+          "switches_mean": 40.9,
+          "switches_sd": 4.73,
+          "loss_usd_mean": 10.47,
+          "loss_usd_sd": 1.78,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.63,
+          "bias_track_corr_sd": 0.23
+        },
+        "proposed": {
+          "hypoxia_hours_mean": 1.04,
+          "hypoxia_hours_sd": 1.97,
+          "hypoxia_episodes_mean": 0.97,
+          "hypoxia_episodes_sd": 1.28,
+          "severity_mg_l_h_mean": 0.16,
+          "severity_mg_l_h_sd": 0.47,
+          "false_aer_hours_mean": 3.85,
+          "false_aer_hours_sd": 3.0,
+          "energy_kwh_mean": 68.46,
+          "energy_kwh_sd": 10.45,
+          "switches_mean": 49.42,
+          "switches_sd": 7.54,
+          "loss_usd_mean": 10.43,
+          "loss_usd_sd": 1.6,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.63,
+          "bias_track_corr_sd": 0.21
+        }
+      },
+      "negative_false_aer": {
+        "cloud_ar": 40.18,
+        "naive_edge_ar": 5.62,
+        "local_threshold": 29.95,
+        "ident_pulse": 34.1,
+        "proposed": 15.54
+      },
+      "negative_energy": {
+        "cloud_ar": 148.31,
+        "naive_edge_ar": 82.08,
+        "local_threshold": 132.8,
+        "ident_pulse": 139.13,
+        "proposed": 104.97
+      },
+      "paired_positive_minus_hysteresis": {
+        "cloud_ar": {
+          "hypoxia_hours": {
+            "mean": 1.14,
+            "sd": 5.73,
+            "ci95_low": -0.12,
+            "ci95_high": 2.39,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 1.85,
+            "sd": 3.43,
+            "ci95_low": 1.1,
+            "ci95_high": 2.6,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 4.5,
+            "sd": 7.85,
+            "ci95_low": 2.78,
+            "ci95_high": 6.22,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 3.5,
+            "sd": 5.13,
+            "ci95_low": 2.38,
+            "ci95_high": 4.63,
+            "n": 80
+          }
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours": {
+            "mean": -0.0,
+            "sd": 3.89,
+            "ci95_low": -0.85,
+            "ci95_high": 0.85,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": -11.07,
+            "sd": 3.06,
+            "ci95_low": -11.74,
+            "ci95_high": -10.4,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": -0.59,
+            "sd": 1.26,
+            "ci95_low": -0.86,
+            "ci95_high": -0.31,
+            "n": 80
+          }
+        },
+        "ident_pulse": {
+          "hypoxia_hours": {
+            "mean": -1.28,
+            "sd": 2.41,
+            "ci95_low": -1.81,
+            "ci95_high": -0.75,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 2.25,
+            "sd": 1.19,
+            "ci95_low": 1.99,
+            "ci95_high": 2.52,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 19.66,
+            "sd": 3.16,
+            "ci95_low": 18.97,
+            "ci95_high": 20.36,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 2.63,
+            "sd": 0.84,
+            "ci95_low": 2.45,
+            "ci95_high": 2.81,
+            "n": 80
+          }
+        },
+        "proposed": {
+          "hypoxia_hours": {
+            "mean": -6.75,
+            "sd": 4.21,
+            "ci95_low": -7.67,
+            "ci95_high": -5.83,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 3.85,
+            "sd": 3.0,
+            "ci95_low": 3.19,
+            "ci95_high": 4.51,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 29.47,
+            "sd": 7.81,
+            "ci95_low": 27.76,
+            "ci95_high": 31.18,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 2.59,
+            "sd": 1.65,
+            "ci95_low": 2.22,
+            "ci95_high": 2.95,
+            "n": 80
+          }
+        }
+      }
+    },
+    "14": {
+      "n": 200,
+      "source": "main_paired_block",
+      "positive": {
+        "cloud_ar": {
+          "hypoxia_hours_mean": 14.38,
+          "hypoxia_hours_sd": 8.51,
+          "hypoxia_episodes_mean": 6.55,
+          "hypoxia_episodes_sd": 2.96,
+          "severity_mg_l_h_mean": 4.77,
+          "severity_mg_l_h_sd": 4.48,
+          "false_aer_hours_mean": 2.08,
+          "false_aer_hours_sd": 4.06,
+          "energy_kwh_mean": 38.02,
+          "energy_kwh_sd": 14.08,
+          "switches_mean": 26.0,
+          "switches_sd": 6.8,
+          "loss_usd_mean": 12.76,
+          "loss_usd_sd": 7.07,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours_mean": 20.37,
+          "hypoxia_hours_sd": 11.39,
+          "hypoxia_episodes_mean": 10.22,
+          "hypoxia_episodes_sd": 4.74,
+          "severity_mg_l_h_mean": 4.28,
+          "severity_mg_l_h_sd": 3.04,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 22.94,
+          "energy_kwh_sd": 6.39,
+          "switches_mean": 49.66,
+          "switches_sd": 13.93,
+          "loss_usd_mean": 11.16,
+          "loss_usd_sd": 4.9,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "local_threshold": {
+          "hypoxia_hours_mean": 15.43,
+          "hypoxia_hours_sd": 7.14,
+          "hypoxia_episodes_mean": 7.73,
+          "hypoxia_episodes_sd": 3.05,
+          "severity_mg_l_h_mean": 4.11,
+          "severity_mg_l_h_sd": 2.27,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 32.81,
+          "energy_kwh_sd": 8.73,
+          "switches_mean": 22.95,
+          "switches_sd": 6.03,
+          "loss_usd_mean": 11.02,
+          "loss_usd_sd": 3.95,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "ident_pulse": {
+          "hypoxia_hours_mean": 12.24,
+          "hypoxia_hours_sd": 5.32,
+          "hypoxia_episodes_mean": 5.95,
+          "hypoxia_episodes_sd": 2.14,
+          "severity_mg_l_h_mean": 3.5,
+          "severity_mg_l_h_sd": 1.91,
+          "false_aer_hours_mean": 2.38,
+          "false_aer_hours_sd": 1.33,
+          "energy_kwh_mean": 53.57,
+          "energy_kwh_sd": 7.17,
+          "switches_mean": 37.69,
+          "switches_sd": 4.8,
+          "loss_usd_mean": 13.18,
+          "loss_usd_sd": 3.22,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.67,
+          "bias_track_corr_sd": 0.22
+        },
+        "proposed": {
+          "hypoxia_hours_mean": 2.57,
+          "hypoxia_hours_sd": 3.24,
+          "hypoxia_episodes_mean": 2.17,
+          "hypoxia_episodes_sd": 2.02,
+          "severity_mg_l_h_mean": 0.41,
+          "severity_mg_l_h_sd": 0.71,
+          "false_aer_hours_mean": 4.81,
+          "false_aer_hours_sd": 3.98,
+          "energy_kwh_mean": 66.16,
+          "energy_kwh_sd": 12.09,
+          "switches_mean": 47.03,
+          "switches_sd": 8.15,
+          "loss_usd_mean": 10.44,
+          "loss_usd_sd": 1.9,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.7,
+          "bias_track_corr_sd": 0.19
+        }
+      },
+      "negative_false_aer": {
+        "cloud_ar": 54.11,
+        "naive_edge_ar": 14.03,
+        "local_threshold": 43.12,
+        "ident_pulse": 47.59,
+        "proposed": 20.17
+      },
+      "negative_energy": {
+        "cloud_ar": 169.84,
+        "naive_edge_ar": 94.04,
+        "local_threshold": 154.08,
+        "ident_pulse": 161.04,
+        "proposed": 112.3
+      },
+      "paired_positive_minus_hysteresis": {
+        "cloud_ar": {
+          "hypoxia_hours": {
+            "mean": -1.05,
+            "sd": 6.14,
+            "ci95_low": -1.9,
+            "ci95_high": -0.19,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": 2.08,
+            "sd": 4.06,
+            "ci95_low": 1.52,
+            "ci95_high": 2.65,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": 5.22,
+            "sd": 9.16,
+            "ci95_low": 3.95,
+            "ci95_high": 6.49,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": 1.74,
+            "sd": 5.96,
+            "ci95_low": 0.91,
+            "ci95_high": 2.56,
+            "n": 200
+          }
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours": {
+            "mean": 4.94,
+            "sd": 6.28,
+            "ci95_low": 4.07,
+            "ci95_high": 5.82,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": -9.87,
+            "sd": 3.03,
+            "ci95_low": -10.29,
+            "ci95_high": -9.44,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": 0.14,
+            "sd": 2.46,
+            "ci95_low": -0.2,
+            "ci95_high": 0.48,
+            "n": 200
+          }
+        },
+        "ident_pulse": {
+          "hypoxia_hours": {
+            "mean": -3.19,
+            "sd": 4.03,
+            "ci95_low": -3.75,
+            "ci95_high": -2.63,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": 2.38,
+            "sd": 1.33,
+            "ci95_low": 2.2,
+            "ci95_high": 2.57,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": 20.76,
+            "sd": 3.13,
+            "ci95_low": 20.33,
+            "ci95_high": 21.2,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": 2.16,
+            "sd": 1.69,
+            "ci95_low": 1.92,
+            "ci95_high": 2.39,
+            "n": 200
+          }
+        },
+        "proposed": {
+          "hypoxia_hours": {
+            "mean": -12.86,
+            "sd": 6.42,
+            "ci95_low": -13.75,
+            "ci95_high": -11.97,
+            "n": 200
+          },
+          "false_aer_hours": {
+            "mean": 4.81,
+            "sd": 3.98,
+            "ci95_low": 4.26,
+            "ci95_high": 5.36,
+            "n": 200
+          },
+          "energy_kwh": {
+            "mean": 33.36,
+            "sd": 10.68,
+            "ci95_low": 31.88,
+            "ci95_high": 34.84,
+            "n": 200
+          },
+          "loss_usd": {
+            "mean": -0.58,
+            "sd": 3.22,
+            "ci95_low": -1.03,
+            "ci95_high": -0.14,
+            "n": 200
+          }
+        }
+      }
+    },
+    "21": {
+      "n": 80,
+      "source": "cadence_curve",
+      "positive": {
+        "cloud_ar": {
+          "hypoxia_hours_mean": 19.66,
+          "hypoxia_hours_sd": 11.52,
+          "hypoxia_episodes_mean": 7.17,
+          "hypoxia_episodes_sd": 3.35,
+          "severity_mg_l_h_mean": 7.0,
+          "severity_mg_l_h_sd": 5.29,
+          "false_aer_hours_mean": 2.19,
+          "false_aer_hours_sd": 3.63,
+          "energy_kwh_mean": 36.77,
+          "energy_kwh_sd": 11.66,
+          "switches_mean": 24.65,
+          "switches_sd": 5.47,
+          "loss_usd_mean": 15.89,
+          "loss_usd_sd": 7.98,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours_mean": 29.94,
+          "hypoxia_hours_sd": 17.72,
+          "hypoxia_episodes_mean": 10.91,
+          "hypoxia_episodes_sd": 4.9,
+          "severity_mg_l_h_mean": 9.19,
+          "severity_mg_l_h_sd": 7.29,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 21.78,
+          "energy_kwh_sd": 5.27,
+          "switches_mean": 49.38,
+          "switches_sd": 12.38,
+          "loss_usd_mean": 18.37,
+          "loss_usd_sd": 11.19,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "local_threshold": {
+          "hypoxia_hours_mean": 20.03,
+          "hypoxia_hours_sd": 11.33,
+          "hypoxia_episodes_mean": 7.95,
+          "hypoxia_episodes_sd": 3.51,
+          "severity_mg_l_h_mean": 6.95,
+          "severity_mg_l_h_sd": 4.78,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 31.69,
+          "energy_kwh_sd": 7.18,
+          "switches_mean": 22.07,
+          "switches_sd": 4.8,
+          "loss_usd_mean": 15.11,
+          "loss_usd_sd": 7.38,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "ident_pulse": {
+          "hypoxia_hours_mean": 14.45,
+          "hypoxia_hours_sd": 7.71,
+          "hypoxia_episodes_mean": 5.69,
+          "hypoxia_episodes_sd": 2.31,
+          "severity_mg_l_h_mean": 5.41,
+          "severity_mg_l_h_sd": 3.64,
+          "false_aer_hours_mean": 1.69,
+          "false_aer_hours_sd": 1.24,
+          "energy_kwh_mean": 52.38,
+          "energy_kwh_sd": 5.87,
+          "switches_mean": 36.92,
+          "switches_sd": 3.96,
+          "loss_usd_mean": 15.88,
+          "loss_usd_sd": 5.6,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.67,
+          "bias_track_corr_sd": 0.28
+        },
+        "proposed": {
+          "hypoxia_hours_mean": 4.22,
+          "hypoxia_hours_sd": 5.03,
+          "hypoxia_episodes_mean": 2.42,
+          "hypoxia_episodes_sd": 2.23,
+          "severity_mg_l_h_mean": 1.01,
+          "severity_mg_l_h_sd": 1.63,
+          "false_aer_hours_mean": 4.26,
+          "false_aer_hours_sd": 3.82,
+          "energy_kwh_mean": 66.45,
+          "energy_kwh_sd": 11.92,
+          "switches_mean": 47.38,
+          "switches_sd": 8.05,
+          "loss_usd_mean": 11.38,
+          "loss_usd_sd": 2.56,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.68,
+          "bias_track_corr_sd": 0.29
+        }
+      },
+      "negative_false_aer": {
+        "cloud_ar": 69.63,
+        "naive_edge_ar": 23.09,
+        "local_threshold": 56.78,
+        "ident_pulse": 60.8,
+        "proposed": 26.46
+      },
+      "negative_energy": {
+        "cloud_ar": 197.57,
+        "naive_edge_ar": 106.75,
+        "local_threshold": 177.81,
+        "ident_pulse": 182.96,
+        "proposed": 121.98
+      },
+      "paired_positive_minus_hysteresis": {
+        "cloud_ar": {
+          "hypoxia_hours": {
+            "mean": -0.37,
+            "sd": 6.93,
+            "ci95_low": -1.88,
+            "ci95_high": 1.15,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 2.19,
+            "sd": 3.63,
+            "ci95_low": 1.39,
+            "ci95_high": 2.98,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 5.08,
+            "sd": 9.27,
+            "ci95_low": 3.05,
+            "ci95_high": 7.11,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 0.79,
+            "sd": 5.63,
+            "ci95_low": -0.45,
+            "ci95_high": 2.02,
+            "n": 80
+          }
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours": {
+            "mean": 9.91,
+            "sd": 8.07,
+            "ci95_low": 8.14,
+            "ci95_high": 11.67,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": -9.91,
+            "sd": 2.93,
+            "ci95_low": -10.55,
+            "ci95_high": -9.27,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 3.26,
+            "sd": 4.78,
+            "ci95_low": 2.22,
+            "ci95_high": 4.31,
+            "n": 80
+          }
+        },
+        "ident_pulse": {
+          "hypoxia_hours": {
+            "mean": -5.58,
+            "sd": 6.46,
+            "ci95_low": -7.0,
+            "ci95_high": -4.16,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 1.69,
+            "sd": 1.24,
+            "ci95_low": 1.42,
+            "ci95_high": 1.96,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 20.69,
+            "sd": 2.97,
+            "ci95_low": 20.04,
+            "ci95_high": 21.34,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 0.77,
+            "sd": 3.27,
+            "ci95_low": 0.06,
+            "ci95_high": 1.49,
+            "n": 80
+          }
+        },
+        "proposed": {
+          "hypoxia_hours": {
+            "mean": -15.81,
+            "sd": 9.83,
+            "ci95_low": -17.96,
+            "ci95_high": -13.65,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 4.26,
+            "sd": 3.82,
+            "ci95_low": 3.42,
+            "ci95_high": 5.09,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 34.77,
+            "sd": 11.92,
+            "ci95_low": 32.16,
+            "ci95_high": 37.38,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": -3.72,
+            "sd": 6.15,
+            "ci95_low": -5.07,
+            "ci95_high": -2.37,
+            "n": 80
+          }
+        }
+      }
+    },
+    "30": {
+      "n": 80,
+      "source": "cadence_curve",
+      "positive": {
+        "cloud_ar": {
+          "hypoxia_hours_mean": 33.12,
+          "hypoxia_hours_sd": 15.54,
+          "hypoxia_episodes_mean": 10.84,
+          "hypoxia_episodes_sd": 5.06,
+          "severity_mg_l_h_mean": 13.63,
+          "severity_mg_l_h_sd": 7.79,
+          "false_aer_hours_mean": 0.62,
+          "false_aer_hours_sd": 1.74,
+          "energy_kwh_mean": 26.51,
+          "energy_kwh_sd": 8.26,
+          "switches_mean": 20.02,
+          "switches_sd": 4.95,
+          "loss_usd_mean": 24.42,
+          "loss_usd_sd": 11.99,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours_mean": 55.5,
+          "hypoxia_hours_sd": 25.54,
+          "hypoxia_episodes_mean": 16.16,
+          "hypoxia_episodes_sd": 6.8,
+          "severity_mg_l_h_mean": 19.46,
+          "severity_mg_l_h_sd": 10.43,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 16.53,
+          "energy_kwh_sd": 4.77,
+          "switches_mean": 42.12,
+          "switches_sd": 12.09,
+          "loss_usd_mean": 32.86,
+          "loss_usd_sd": 16.06,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "local_threshold": {
+          "hypoxia_hours_mean": 32.88,
+          "hypoxia_hours_sd": 15.26,
+          "hypoxia_episodes_mean": 10.31,
+          "hypoxia_episodes_sd": 4.56,
+          "severity_mg_l_h_mean": 13.22,
+          "severity_mg_l_h_sd": 6.41,
+          "false_aer_hours_mean": 0.0,
+          "false_aer_hours_sd": 0.0,
+          "energy_kwh_mean": 25.03,
+          "energy_kwh_sd": 6.31,
+          "switches_mean": 17.9,
+          "switches_sd": 4.3,
+          "loss_usd_mean": 23.55,
+          "loss_usd_sd": 9.98,
+          "diag_hours_mean": 0.0,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": null,
+          "bias_track_corr_sd": 0.0
+        },
+        "ident_pulse": {
+          "hypoxia_hours_mean": 25.45,
+          "hypoxia_hours_sd": 10.25,
+          "hypoxia_episodes_mean": 7.53,
+          "hypoxia_episodes_sd": 2.78,
+          "severity_mg_l_h_mean": 11.23,
+          "severity_mg_l_h_sd": 5.39,
+          "false_aer_hours_mean": 1.59,
+          "false_aer_hours_sd": 1.23,
+          "energy_kwh_mean": 47.88,
+          "energy_kwh_sd": 5.67,
+          "switches_mean": 34.38,
+          "switches_sd": 3.85,
+          "loss_usd_mean": 23.96,
+          "loss_usd_sd": 8.31,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.65,
+          "bias_track_corr_sd": 0.24
+        },
+        "proposed": {
+          "hypoxia_hours_mean": 7.12,
+          "hypoxia_hours_sd": 7.5,
+          "hypoxia_episodes_mean": 3.69,
+          "hypoxia_episodes_sd": 2.97,
+          "severity_mg_l_h_mean": 1.92,
+          "severity_mg_l_h_sd": 2.59,
+          "false_aer_hours_mean": 5.31,
+          "false_aer_hours_sd": 5.13,
+          "energy_kwh_mean": 70.46,
+          "energy_kwh_sd": 16.47,
+          "switches_mean": 51.08,
+          "switches_sd": 11.0,
+          "loss_usd_mean": 13.37,
+          "loss_usd_sd": 3.59,
+          "diag_hours_mean": 12.5,
+          "diag_hours_sd": 0.0,
+          "bias_track_corr_mean": 0.72,
+          "bias_track_corr_sd": 0.21
+        }
+      },
+      "negative_false_aer": {
+        "cloud_ar": 115.08,
+        "naive_edge_ar": 51.14,
+        "local_threshold": 98.03,
+        "ident_pulse": 101.06,
+        "proposed": 44.29
+      },
+      "negative_energy": {
+        "cloud_ar": 281.62,
+        "naive_edge_ar": 150.26,
+        "local_threshold": 251.52,
+        "ident_pulse": 255.45,
+        "proposed": 155.25
+      },
+      "paired_positive_minus_hysteresis": {
+        "cloud_ar": {
+          "hypoxia_hours": {
+            "mean": 0.24,
+            "sd": 7.34,
+            "ci95_low": -1.37,
+            "ci95_high": 1.85,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 0.62,
+            "sd": 1.74,
+            "ci95_low": 0.24,
+            "ci95_high": 1.0,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 1.48,
+            "sd": 4.43,
+            "ci95_low": 0.51,
+            "ci95_high": 2.45,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 0.88,
+            "sd": 8.35,
+            "ci95_low": -0.95,
+            "ci95_high": 2.7,
+            "n": 80
+          }
+        },
+        "naive_edge_ar": {
+          "hypoxia_hours": {
+            "mean": 22.62,
+            "sd": 12.47,
+            "ci95_low": 19.89,
+            "ci95_high": 25.35,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": -8.5,
+            "sd": 2.57,
+            "ci95_low": -9.07,
+            "ci95_high": -7.94,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 9.31,
+            "sd": 7.1,
+            "ci95_low": 7.75,
+            "ci95_high": 10.86,
+            "n": 80
+          }
+        },
+        "ident_pulse": {
+          "hypoxia_hours": {
+            "mean": -7.43,
+            "sd": 8.73,
+            "ci95_low": -9.34,
+            "ci95_high": -5.51,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 1.59,
+            "sd": 1.23,
+            "ci95_low": 1.32,
+            "ci95_high": 1.86,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 22.85,
+            "sd": 2.6,
+            "ci95_low": 22.28,
+            "ci95_high": 23.42,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": 0.42,
+            "sd": 4.25,
+            "ci95_low": -0.51,
+            "ci95_high": 1.35,
+            "n": 80
+          }
+        },
+        "proposed": {
+          "hypoxia_hours": {
+            "mean": -25.75,
+            "sd": 13.85,
+            "ci95_low": -28.79,
+            "ci95_high": -22.72,
+            "n": 80
+          },
+          "false_aer_hours": {
+            "mean": 5.31,
+            "sd": 5.13,
+            "ci95_low": 4.18,
+            "ci95_high": 6.43,
+            "n": 80
+          },
+          "energy_kwh": {
+            "mean": 45.43,
+            "sd": 15.75,
+            "ci95_low": 41.98,
+            "ci95_high": 48.88,
+            "n": 80
+          },
+          "loss_usd": {
+            "mean": -10.17,
+            "sd": 8.55,
+            "ci95_low": -12.05,
+            "ci95_high": -8.3,
+            "n": 80
+          }
+        }
+      }
+    }
+  },
+  "sensitivity_hypoxia_h": {
+    "drift_rate0": {
+      "0.05": {
+        "cloud_ar": 3.54,
+        "naive_edge_ar": 0.07,
+        "local_threshold": 0.28,
+        "ident_pulse": 0.28,
+        "proposed": 0.87
+      },
+      "0.16": {
+        "cloud_ar": 10.78,
+        "naive_edge_ar": 15.19,
+        "local_threshold": 12.53,
+        "ident_pulse": 10.29,
+        "proposed": 1.92
+      },
+      "0.3": {
+        "cloud_ar": 29.17,
+        "naive_edge_ar": 45.6,
+        "local_threshold": 29.46,
+        "ident_pulse": 23.58,
+        "proposed": 3.26
+      }
+    },
+    "p_max": {
+      "0.85": {
+        "cloud_ar": 40.29,
+        "naive_edge_ar": 64.62,
+        "local_threshold": 45.62,
+        "ident_pulse": 36.13,
+        "proposed": 8.33
+      },
+      "1.18": {
+        "cloud_ar": 12.84,
+        "naive_edge_ar": 18.38,
+        "local_threshold": 14.36,
+        "ident_pulse": 11.92,
+        "proposed": 2.67
+      },
+      "1.5": {
+        "cloud_ar": 10.02,
+        "naive_edge_ar": 13.91,
+        "local_threshold": 10.94,
+        "ident_pulse": 9.27,
+        "proposed": 0.98
+      }
+    },
+    "k_aer_scale": {
+      "0.7": {
+        "cloud_ar": 15.6,
+        "naive_edge_ar": 25.18,
+        "local_threshold": 17.52,
+        "ident_pulse": 14.38,
+        "proposed": 22.01
+      },
+      "1.0": {
+        "cloud_ar": 13.1,
+        "naive_edge_ar": 17.03,
+        "local_threshold": 14.38,
+        "ident_pulse": 10.96,
+        "proposed": 1.85
+      },
+      "1.3": {
+        "cloud_ar": 14.07,
+        "naive_edge_ar": 16.57,
+        "local_threshold": 14.39,
+        "ident_pulse": 11.01,
+        "proposed": 0.15
+      }
+    }
+  }
+}

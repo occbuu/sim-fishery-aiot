@@ -1,0 +1,47 @@
+{
+  "suite_version": "full-length-v5",
+  "execution_seed": 20261019,
+  "runtime_seconds": null,
+  "runtime_note": "Indexed from the result files already in results/. A fresh run of run_all_simulations.py replaces this with a measured runtime.",
+  "epistemological_note": "Outputs are reproducible scenario calculations: a mechanistic closed-loop pond model with paired controllers, an ALOHA formula checked by a periodic discrete-event model of heartbeat and event packets on one timeline, a byte-level ring-buffer replay, FUOTA airtime bounds, and a Monte Carlo cash-flow model linked to the simulated aeration energy. None of these outputs are wet-pond measurements.",
+  "files": {
+    "literature_audit": "results/literature_audit_summary.json",
+    "literature_matrix": "results/literature_readiness_matrix.csv",
+    "do_drift_control": "results/do_drift_control_summary.json",
+    "network_buffer_fuota": "results/network_fuota_summary.json",
+    "tco_monte_carlo": "results/tco_monte_carlo_summary.json",
+    "figures": "figures/fig1_architecture_readiness.pdf through fig5_tco_monte_carlo_sensitivity.pdf"
+  },
+  "literature_audit_anchors": 15,
+  "headline": {
+    "positive_14d_n": 200,
+    "proposed_positive_hypoxia_h": 2.57,
+    "hysteresis_positive_hypoxia_h": 15.43,
+    "proposed_minus_hysteresis_hypoxia_h": -12.86,
+    "proposed_minus_hysteresis_energy_kwh": 33.36,
+    "pulse_minus_hysteresis_hypoxia_h": -3.19,
+    "proposed_negative_hypoxia_h": 0.0,
+    "proposed_minus_hysteresis_false_aer_h": -22.95,
+    "proposed_minus_hysteresis_negative_energy_kwh": -41.78,
+    "k_aer_0p70_proposed_hypoxia_h": 22.01,
+    "k_aer_0p70_hysteresis_hypoxia_h": 17.52,
+    "clean7_hysteresis_hypoxia_h": 3.22,
+    "pdr_120_poisson_naive_pct": 69.47,
+    "pdr_120_poisson_hybrid_pct": 97.52,
+    "pdr_120_discrete_hybrid_pct": 97.63,
+    "fifo_first_critical_loss_day": 1.21,
+    "profile_I_kwh_30d": 73.73,
+    "profile_II_kwh_30d": 89.23,
+    "profile_II_positive_hypoxia_h": 2.57,
+    "crossover_year_point": 1.0,
+    "crossover_year_mc_p50": 0.89,
+    "maintenance_I_p10_p90": [
+      529.2,
+      1358.7
+    ],
+    "maintenance_II_p10_p90": [
+      264.6,
+      679.3
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+parameter,spearman_rho,p_value
+Visit cost,0.889,0.0
+Discount rate,-0.235,1.0857885494071622e-63
+Probe life II,-0.225,2.1956542955417548e-58
+Electricity price,0.196,2.7081332530419996e-44
+Energy-year factor,0.136,4.410519845437301e-22
+Node BOM II,0.133,2.7102177531361033e-21
+Ponds,-0.097,6.915956964804703e-12

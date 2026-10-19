@@ -1,0 +1,5 @@
+tier,size_kb,fragments,toa_fragment_s,fragment_fits_as923_400ms,active_airtime_h,eu868_1pct_hours,as923_back_to_back_hours,as923_10pct_gateway_budget_hours,node_rx_energy_j
+FP32 full (180 KB),180.0,4800,0.3492,True,0.4656,46.56,0.466,4.66,58.08
+FP16 pruned (48 KB),48.0,1280,0.3492,True,0.1242,12.42,0.124,1.24,15.49
+INT8 TinyML (12 KB),12.0,320,0.3492,True,0.031,3.1,0.031,0.31,3.87
+Linear delta (1.5 KB),1.5,40,0.3492,True,0.0039,0.39,0.004,0.04,0.48

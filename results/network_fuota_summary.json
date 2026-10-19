@@ -1,0 +1,131 @@
+{
+  "lorawan_scaling": {
+    "node_counts": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      60,
+      80,
+      100,
+      120
+    ],
+    "pdr_analytical_poisson_naive_60s_64B_sf10": [
+      97.08,
+      95.68,
+      92.93,
+      90.27,
+      87.68,
+      82.72,
+      78.04,
+      73.63,
+      69.47
+    ],
+    "pdr_analytical_poisson_periodic_300s_36B_sf9": [
+      98.39,
+      98.28,
+      98.06,
+      97.84,
+      97.63,
+      97.19,
+      96.76,
+      96.33,
+      95.9
+    ],
+    "pdr_analytical_poisson_hybrid_sf9": [
+      98.46,
+      98.42,
+      98.34,
+      98.26,
+      98.17,
+      98.01,
+      97.85,
+      97.69,
+      97.52
+    ],
+    "pdr_discrete_event_periodic_naive": [
+      97.53,
+      96.1,
+      93.82,
+      89.84,
+      88.0,
+      83.22,
+      79.13,
+      73.25,
+      69.52
+    ],
+    "pdr_discrete_event_periodic_hybrid": [
+      98.5,
+      98.5,
+      98.47,
+      98.18,
+      98.06,
+      98.12,
+      97.74,
+      97.71,
+      97.63
+    ],
+    "note": "Analytical curves are unslotted ALOHA with Poisson arrivals and an independent 1.5% fade loss. Discrete-event points use random-phase periodic transmissions and lose both packets on overlap."
+  },
+  "buffer_retention": {
+    "fifo_first_loss_day": 1.21,
+    "priority_first_loss_day": null,
+    "analytical_fifo_days_all_streams": 1.78,
+    "analytical_priority_days": 22.76,
+    "crit_bytes_per_day": 4608,
+    "routine_bytes_per_day": 13824,
+    "burst_bytes_per_day": 276480
+  },
+  "fuota_tiers": [
+    {
+      "tier": "FP32 full (180 KB)",
+      "size_kb": 180.0,
+      "fragments": 4800,
+      "toa_fragment_s": 0.3492,
+      "fragment_fits_as923_400ms": true,
+      "active_airtime_h": 0.4656,
+      "eu868_1pct_hours": 46.56,
+      "as923_back_to_back_hours": 0.466,
+      "as923_10pct_gateway_budget_hours": 4.66,
+      "node_rx_energy_j": 58.08
+    },
+    {
+      "tier": "FP16 pruned (48 KB)",
+      "size_kb": 48.0,
+      "fragments": 1280,
+      "toa_fragment_s": 0.3492,
+      "fragment_fits_as923_400ms": true,
+      "active_airtime_h": 0.1242,
+      "eu868_1pct_hours": 12.42,
+      "as923_back_to_back_hours": 0.124,
+      "as923_10pct_gateway_budget_hours": 1.24,
+      "node_rx_energy_j": 15.49
+    },
+    {
+      "tier": "INT8 TinyML (12 KB)",
+      "size_kb": 12.0,
+      "fragments": 320,
+      "toa_fragment_s": 0.3492,
+      "fragment_fits_as923_400ms": true,
+      "active_airtime_h": 0.031,
+      "eu868_1pct_hours": 3.1,
+      "as923_back_to_back_hours": 0.031,
+      "as923_10pct_gateway_budget_hours": 0.31,
+      "node_rx_energy_j": 3.87
+    },
+    {
+      "tier": "Linear delta (1.5 KB)",
+      "size_kb": 1.5,
+      "fragments": 40,
+      "toa_fragment_s": 0.3492,
+      "fragment_fits_as923_400ms": true,
+      "active_airtime_h": 0.0039,
+      "eu868_1pct_hours": 0.39,
+      "as923_back_to_back_hours": 0.004,
+      "as923_10pct_gateway_budget_hours": 0.04,
+      "node_rx_energy_j": 0.48
+    }
+  ],
+  "rx_assumption": "10.5 mA at 3.3 V during fragment airtime, no extra wake overhead"
+}

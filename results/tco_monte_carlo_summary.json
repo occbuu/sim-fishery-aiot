@@ -1,0 +1,392 @@
+{
+  "point_scenario": {
+    "n_ponds": 6,
+    "discount_rate": 0.06,
+    "electricity_usd_per_kwh": 0.12,
+    "visit_usd": 15.0,
+    "profiles": {
+      "I": {
+        "node": 210.0,
+        "gw": 240.0,
+        "probe_unit": 160.0,
+        "probe_life": 0.6,
+        "clean_days": 7.0,
+        "comm": 35.0
+      },
+      "II": {
+        "node": 640.0,
+        "gw": 660.0,
+        "probe_unit": 290.0,
+        "probe_life": 2.5,
+        "clean_days": 14.0,
+        "comm": 25.0
+      },
+      "III": {
+        "node": 2150.0,
+        "gw": 1200.0,
+        "probe_unit": 320.0,
+        "probe_life": 3.0,
+        "clean_days": 14.0,
+        "comm": 240.0
+      }
+    },
+    "control_link": {
+      "I": {
+        "policy": "local_threshold",
+        "clean_days": 7,
+        "kwh_30d": 73.72999999999999,
+        "hypoxia_h_30d_positive": 3.22
+      },
+      "II": {
+        "policy": "proposed",
+        "clean_days": 14,
+        "kwh_30d": 89.22999999999999,
+        "hypoxia_h_30d_positive": 2.57
+      },
+      "III": {
+        "policy": "cloud_ar",
+        "clean_days": 14,
+        "kwh_30d": 103.93,
+        "hypoxia_h_30d_positive": 14.38
+      }
+    },
+    "annual_breakdown_usd": {
+      "I": {
+        "maintenance": 782.1,
+        "replacement": 266.7,
+        "aeration_electricity": 107.6,
+        "communications": 35.0,
+        "annual_operating": 1191.5,
+        "year0": 250.0,
+        "year5": 5268.8
+      },
+      "II": {
+        "maintenance": 391.1,
+        "replacement": 116.0,
+        "aeration_electricity": 130.3,
+        "communications": 25.0,
+        "annual_operating": 662.3,
+        "year0": 750.0,
+        "year5": 3540.0
+      },
+      "III": {
+        "maintenance": 391.1,
+        "replacement": 106.7,
+        "aeration_electricity": 151.7,
+        "communications": 240.0,
+        "annual_operating": 889.5,
+        "year0": 2350.0,
+        "year5": 6096.8
+      }
+    },
+    "trajectories": {
+      "I": [
+        250.0,
+        1374.0,
+        2434.4,
+        3434.8,
+        4378.5,
+        5268.8
+      ],
+      "II": [
+        750.0,
+        1374.9,
+        1964.3,
+        2520.5,
+        3045.1,
+        3540.0
+      ],
+      "III": [
+        2350.0,
+        3189.1,
+        3980.8,
+        4727.6,
+        5432.1,
+        6096.8
+      ]
+    },
+    "years": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "crossover_year_I_exceeds_II": 1.0
+  },
+  "monte_carlo": {
+    "draws": 5000,
+    "fraction_I_exceeds_II_within_5y": 1.0,
+    "crossover_year_when_it_occurs": {
+      "mean": 1.0,
+      "p10": 0.56,
+      "p50": 0.89,
+      "p90": 1.55
+    },
+    "tco5_profile_I": {
+      "mean": 5997.03,
+      "p10": 4181.66,
+      "p50": 5997.11,
+      "p90": 7787.98
+    },
+    "tco5_profile_II": {
+      "mean": 3986.65,
+      "p10": 3036.82,
+      "p50": 3974.77,
+      "p90": 4930.22
+    },
+    "fraction_I_cheaper_at_year5": 0.0,
+    "annual_components_usd": {
+      "I": {
+        "maintenance": {
+          "mean": 945.03,
+          "p10": 529.2,
+          "p50": 944.51,
+          "p90": 1358.66
+        },
+        "replacement": {
+          "mean": 275.01,
+          "p10": 189.12,
+          "p50": 256.66,
+          "p90": 393.09
+        },
+        "aeration_electricity": {
+          "mean": 122.84,
+          "p10": 76.75,
+          "p50": 118.81,
+          "p90": 175.06
+        },
+        "communications": {
+          "mean": 35.0,
+          "p10": 35.0,
+          "p50": 35.0,
+          "p90": 35.0
+        }
+      },
+      "II": {
+        "maintenance": {
+          "mean": 472.51,
+          "p10": 264.6,
+          "p50": 472.26,
+          "p90": 679.33
+        },
+        "replacement": {
+          "mean": 127.93,
+          "p10": 81.83,
+          "p50": 115.37,
+          "p90": 198.58
+        },
+        "aeration_electricity": {
+          "mean": 148.66,
+          "p10": 92.88,
+          "p50": 143.78,
+          "p90": 211.87
+        },
+        "communications": {
+          "mean": 25.0,
+          "p10": 25.0,
+          "p50": 25.0,
+          "p90": 25.0
+        }
+      },
+      "III": {
+        "maintenance": {
+          "mean": 472.51,
+          "p10": 264.6,
+          "p50": 472.26,
+          "p90": 679.33
+        },
+        "replacement": {
+          "mean": 106.67,
+          "p10": 106.67,
+          "p50": 106.67,
+          "p90": 106.67
+        },
+        "aeration_electricity": {
+          "mean": 173.15,
+          "p10": 108.19,
+          "p50": 167.47,
+          "p90": 246.77
+        },
+        "communications": {
+          "mean": 240.0,
+          "p10": 240.0,
+          "p50": 240.0,
+          "p90": 240.0
+        }
+      }
+    }
+  },
+  "spearman_profile_II": [
+    {
+      "parameter": "Visit cost",
+      "spearman_rho": 0.889,
+      "p_value": 0.0
+    },
+    {
+      "parameter": "Discount rate",
+      "spearman_rho": -0.235,
+      "p_value": 1.0857885494071622e-63
+    },
+    {
+      "parameter": "Probe life II",
+      "spearman_rho": -0.225,
+      "p_value": 2.1956542955417548e-58
+    },
+    {
+      "parameter": "Electricity price",
+      "spearman_rho": 0.196,
+      "p_value": 2.7081332530419996e-44
+    },
+    {
+      "parameter": "Energy-year factor",
+      "spearman_rho": 0.136,
+      "p_value": 4.410519845437301e-22
+    },
+    {
+      "parameter": "Node BOM II",
+      "spearman_rho": 0.133,
+      "p_value": 2.7102177531361033e-21
+    },
+    {
+      "parameter": "Ponds",
+      "spearman_rho": -0.097,
+      "p_value": 6.915956964804703e-12
+    }
+  ],
+  "oat_profile_II": [
+    {
+      "parameter": "Visit cost (USD)",
+      "tco_at_low_usd": 2771.3,
+      "tco_at_high_usd": 4967.7,
+      "swing_usd": 2196.4
+    },
+    {
+      "parameter": "Electricity (USD/kWh)",
+      "tco_at_low_usd": 3357.1,
+      "tco_at_high_usd": 3814.4,
+      "swing_usd": 457.3
+    },
+    {
+      "parameter": "Probe life II (yr)",
+      "tco_at_low_usd": 4069.4,
+      "tco_at_high_usd": 3372.9,
+      "swing_usd": 696.5
+    },
+    {
+      "parameter": "Node BOM II (USD)",
+      "tco_at_low_usd": 3380.0,
+      "tco_at_high_usd": 3720.0,
+      "swing_usd": 340.0
+    },
+    {
+      "parameter": "Ponds sharing gateway",
+      "tco_at_low_usd": 3760.0,
+      "tco_at_high_usd": 3474.0,
+      "swing_usd": 286.0
+    },
+    {
+      "parameter": "Discount rate",
+      "tco_at_low_usd": 3783.4,
+      "tco_at_high_usd": 3260.8,
+      "swing_usd": 522.5
+    },
+    {
+      "parameter": "Energy-year factor",
+      "tco_at_low_usd": 3375.4,
+      "tco_at_high_usd": 3759.6,
+      "swing_usd": 384.1
+    }
+  ],
+  "scale_n_ponds": {
+    "n": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "I": [
+      6901.5,
+      6072.4,
+      5718.3,
+      5511.0,
+      5371.2,
+      5268.8,
+      5189.8,
+      5126.4,
+      5074.1,
+      5030.1,
+      4992.2,
+      4959.3,
+      4930.4,
+      4904.6,
+      4881.6,
+      4860.7,
+      4841.8,
+      4824.4,
+      4808.5,
+      4793.8
+    ],
+    "II": [
+      4806.4,
+      4121.8,
+      3854.8,
+      3706.1,
+      3609.2,
+      3540.0,
+      3487.7,
+      3446.3,
+      3412.7,
+      3384.7,
+      3360.8,
+      3340.3,
+      3322.4,
+      3306.5,
+      3292.4,
+      3279.7,
+      3268.3,
+      3257.8,
+      3248.3,
+      3239.5
+    ],
+    "III": [
+      7813.1,
+      6858.6,
+      6501.5,
+      6307.9,
+      6184.0,
+      6096.8,
+      6031.6,
+      5980.6,
+      5939.4,
+      5905.4,
+      5876.7,
+      5852.0,
+      5830.6,
+      5811.8,
+      5795.2,
+      5780.2,
+      5766.8,
+      5754.6,
+      5743.5,
+      5733.3
+    ]
+  }
+}

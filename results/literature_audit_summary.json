@@ -1,0 +1,54 @@
+{
+  "study_count": 15,
+  "note": "Purposive evidence anchors (not a PRISMA systematic sample). Scores reflect documented evidence in examined study records.",
+  "dimensions": {
+    "D1: Measurement Validity & Drift": {
+      "mean_score_0_to_3": 2.0,
+      "pct_evaluated_ge_2": 80.0,
+      "pct_rigorous_eq_3": 20.0
+    },
+    "D2: Decision-Oriented Model Evaluation": {
+      "mean_score_0_to_3": 1.53,
+      "pct_evaluated_ge_2": 53.3,
+      "pct_rigorous_eq_3": 26.7
+    },
+    "D3: Offline & Fault- Recovery Testing": {
+      "mean_score_0_to_3": 0.87,
+      "pct_evaluated_ge_2": 20.0,
+      "pct_rigorous_eq_3": 0.0
+    },
+    "D4: Embedded Resource & Timing Budget": {
+      "mean_score_0_to_3": 1.53,
+      "pct_evaluated_ge_2": 40.0,
+      "pct_rigorous_eq_3": 13.3
+    },
+    "D5: Lifecycle TCO & Maintenance Records": {
+      "mean_score_0_to_3": 1.13,
+      "pct_evaluated_ge_2": 33.3,
+      "pct_rigorous_eq_3": 0.0
+    },
+    "D6: Open Artifacts & Provenance Audit": {
+      "mean_score_0_to_3": 1.87,
+      "pct_evaluated_ge_2": 66.7,
+      "pct_rigorous_eq_3": 20.0
+    }
+  },
+  "nuangpirom2025_benchmark": {
+    "source_doi": "10.3390/s25196159",
+    "models": [
+      "MLR (Deployed on ESP32)",
+      "DTR",
+      "RFR"
+    ],
+    "MAE_mgL": [
+      0.2999,
+      0.2416,
+      0.1842
+    ],
+    "RMSE_mgL": [
+      0.3711,
+      0.3924,
+      0.2725
+    ]
+  }
+}
