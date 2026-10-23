@@ -1,112 +1,81 @@
-# Scenario suite for the aquaculture edge-AI manuscript
+# Numerical aquaculture control study
 
-Bộ mã này sinh Hình 1–5 và các số ở Mục 8 của bản thảo. Đây là thí nghiệm kịch bản có seed, không phải số đo ao thật. Chạy lại từ thư mục này sẽ ghi đè `results/` và `figures/`.
+Primary article: `../Paper1_FisheryAIoT_V3/Paper_FisheryAIoT_V3.tex`; extended analyses: `../Paper1_FisheryAIoT_V3/supplementary.tex`.
 
-The scripts reproduce the figures and the Section 8 numbers in the full-length manuscript. They are a seeded scenario study. They are not wet-pond measurements, and a score of zero in the literature audit means the examined record did not establish that item.
+The primary experiments are `sim_02_do_drift_control.py`, `sim_06_control_robustness.py`, and `sim_07_transfer_boundary.py`. The last evaluates 17 gains × 30 paired draws × 3 policies (1,530 rollouts). It is not calibration to a real pond. Run `python run_all_simulations.py --only boundary artifacts` to reproduce the new response map and tables using existing baseline outputs. Run `python -m unittest discover -p "test*.py"` for checks. Network, audit, diagnostics and costs are supplementary modules.
 
-Tested with Python 3.12, NumPy 2.4, SciPy 1.17, and Matplotlib 3.9.
+# V3 — Aquaculture Edge-AI Simulation Suite
 
-## Setup
+Bộ code cho bản thảo trong `Paper_FisheryAIoT_V3/`: kiểm toán bằng chứng, điều khiển DO, truyền thông, chi phí, phát hiện bất thường và kiểm tra độ bền của hệ thống. Các kết quả là mô phỏng có seed, không phải số đo triển khai ao hoặc thiết bị thực tế. Gói này chỉ tái tạo bản thảo đó.
 
-From this directory:
+## Chạy nhanh
 
-```bash
-python -m pip install -r requirements.txt
-python run_all_simulations.py
+Từ thư mục gốc dự án:
+
+```powershell
+python -m pip install -r simulateCode/requirements.txt
+python simulateCode/run_all_simulations.py --list
+python simulateCode/run_all_simulations.py
 ```
 
-Module 2 is the long step. A full run is on the order of 20–25 minutes because each 30-day trajectory is a Python loop at a 5-minute step. Modules 1, 3, and 4 finish in seconds once module 2 has written its JSON. Module 4 stops if `results/do_drift_control_summary.json` is missing, so do not run module 4 before module 2.
+Hoặc từ thư mục `simulateCode`, chạy `python run_all_simulations.py`. Đường dẫn được xác định từ vị trí script nên không phụ thuộc thư mục terminal. Lệnh mặc định chạy đủ sáu phần theo thứ tự phụ thuộc và cập nhật manifest; lỗi ở một phần sẽ dừng lệnh. Chạy lại sẽ ghi đè các kết quả tương ứng.
 
-Run one module with:
+Phần điều khiển có nhiều quỹ đạo 30 ngày, bước 5 phút, nên có thể mất hàng chục phút. Các kết quả đã tính sẵn nằm trong `results/` và `figures/`.
 
-```bash
-python sim_01_literature_audit.py
-python sim_02_do_drift_control.py
-python sim_03_network_buffer_fuota.py
-python sim_04_tco_sensitivity.py
+## Cấu trúc
+
+| Tệp/thư mục | Vai trò |
+| --- | --- |
+| `run_all_simulations.py` | Điểm chạy chung, lựa chọn module và manifest |
+| `sim_01_literature_audit.py` | Ma trận bằng chứng, kiến trúc, Hình 1–2 |
+| `sim_02_do_drift_control.py` | Mô hình DO, biofouling, điều khiển sục khí, Hình 3 |
+| `sim_03_network_buffer_fuota.py` | LoRaWAN, ring buffer, FUOTA, Hình 4 |
+| `sim_04_tco_sensitivity.py` | Chi phí vòng đời, Monte Carlo, Hình 5 |
+| `sim_05_anomaly_cost.py` | Benchmark cảnh báo bất thường và chi phí VND, Hình 6 |
+| `sim_06_control_robustness.py` | Giám sát điều khiển, mô hình hai lớp, nhận dạng, điện theo giờ |
+| `anomaly.py` | ARX residual, CUSUM, Isolation Forest, luật chẩn đoán và quản lý cảnh báo |
+| `config/cost_assumptions.json` | BOM, bảo trì, điện, chiết khấu và các giả định kinh tế |
+| `test_simulations.py` | Kiểm thử nhân quả, cảnh báo, điều khiển và chi phí |
+| `results/` | Kết quả JSON/CSV và bảng LaTeX |
+| `figures/` | Hình PDF/PNG |
+
+## Chạy từng phần
+
+```powershell
+python simulateCode/run_all_simulations.py --only audit network
+python simulateCode/run_all_simulations.py --only control cost
+python simulateCode/run_all_simulations.py --only anomaly robustness
+python -m unittest discover -s simulateCode -p test_simulations.py
 ```
 
-The master script must be launched from this directory. The modules import each other by bare filename and write next to themselves, using `Path(__file__)`.
+Module được chạy theo thứ tự trong bảng, bất kể thứ tự tham số. `cost` và `anomaly` cần `results/do_drift_control_summary.json` từ `control`; `robustness` cần `results/anomaly_cost_summary.json` từ `anomaly`. Nếu chưa có kết quả phụ thuộc, chạy đủ bộ hoặc chọn thêm module tạo nó. Có thể chạy trực tiếp từng tệp `sim_*.py`.
 
-## Seed and sample sizes
+## Đọc kết quả
 
-| Item | Value |
-| :--- | :--- |
-| Seed | `20261019` |
-| Closed-loop draws at 7 and 14 days | 200 paired draws per drift sign |
-| Other cleaning cadences on Figure 3(c) | 80 |
-| One-factor sweeps | 50, with the extra gain noise turned off |
-| Cost draws | 5,000 |
-| Step and horizon | 5 min, 30 days |
+- `master_simulation_manifest.json`: chỉ mục kết quả, phần vừa chạy và phạm vi thực thi; chạy từng phần có thể dùng lại kết quả sẵn có của phần khác.
+- `literature_readiness_matrix.csv`, `literature_audit_summary.json`: ma trận và tổng hợp bằng chứng.
+- `do_drift_control_summary.json/.csv`: điều khiển DO, lịch vệ sinh và sensitivity.
+- `network_fuota_summary.json/.csv`: xác suất truyền, lưu đệm và airtime.
+- `tco_monte_carlo_summary.json/.csv`: chi phí năm năm và bất định.
+- `anomaly_trials.csv`, `anomaly_cost_summary.json`: precision/recall, độ trễ, false alarms, chi phí VND.
+- `closed_loop_trials.csv`, `tou_trials.csv`, `control_robustness_summary.json`: thử điều khiển, phân tầng DO, nhận dạng và điện theo giờ.
 
-Policies compared on one draw share the weather, the WAN outages, the noise, the fouling path, and the cleaning calendar. No controller is given the latent bias.
+Module 05–06 xuất bảng/hình vào paper V3 khi thư mục paper có trong cấu trúc dự án. Các hình/bảng đã xuất được giữ trong paper để LaTeX có thể biên dịch độc lập. Các module 01–04 lưu hình trong `figures/`.
 
-## What each module writes
+## Giả định và giới hạn
 
-| Script | Manuscript | Outputs |
-| :--- | :--- | :--- |
-| `sim_01_literature_audit.py` | Figure 1, Figure 2, Table 2 | `figures/fig1_architecture_readiness.pdf`, `figures/fig2_literature_readiness_audit.pdf`, `results/literature_audit_summary.json`, `results/literature_readiness_matrix.csv` |
-| `sim_02_do_drift_control.py` | Figure 3, Table 7, Table 8, Section 8.2 | `figures/fig3_do_drift_control_simulation.pdf`, `results/do_drift_control_summary.json`, `results/do_drift_control_summary.csv` |
-| `sim_03_network_buffer_fuota.py` | Figure 4, Section 8.3 | `figures/fig4_network_buffer_fuota.pdf`, `results/network_fuota_summary.json`, `results/network_fuota_summary.csv` |
-| `sim_04_tco_sensitivity.py` | Figure 5, Table 9, Section 8.4 | `figures/fig5_tco_monte_carlo_sensitivity.pdf`, `results/tco_monte_carlo_summary.json`, `results/tco_monte_carlo_summary.csv` |
-| `run_all_simulations.py` | — | `results/master_simulation_manifest.json` |
+Mô hình DO dùng cân bằng khối lượng với bias và trễ cảm biến. Các chính sách trên cùng draw dùng chung thời tiết, nhiễu, WAN và lịch vệ sinh; bộ điều khiển không được đọc latent bias. Control seed `20261019`; anomaly/robustness seed `20261021`. Benchmark anomaly dùng 30 seed đánh giá độc lập, tách khỏi seed phát triển; không bỏ thông tin này khi diễn giải kết quả.
 
-Each figure is also saved as a 300 dpi PNG. PDF fonts are embedded as Type 42.
+Cảnh báo là giả thuyết chẩn đoán, không xác nhận nguyên nhân hỏng. Báo cáo đồng thời precision, event overlap, notification recall, độ trễ và false-alarm burden. Hai lớp nước và trễ cảm biến là stress tests với giả định xác định; không chứng nhận an toàn ao thực. TCO phụ thuộc giá/tuổi thọ/bảo trì/biểu điện trong cấu hình, không phải báo giá lắp đặt hoặc lợi nhuận đã xác thực.
 
-## Design that the numbers depend on
+Nhận dạng hai mức công suất dùng đầu vào lý tưởng 0.5/1.0; `bank_state_for_capacity` minh họa một bank/hai bank đóng ON ở tốc độ cố định. Không có phần mềm tự tạo mức công suất thứ hai từ một contactor; công suất chuyển oxy cộng tuyến tính, bảo vệ và giới hạn khởi động cần kiểm chứng riêng. Đây là mapping thí nghiệm, không phải driver relay thực.
 
-**Dissolved oxygen.** The pond is a well-mixed mass balance. Biofouling adds a bounded bias and a membrane lag. The linear forecast is a ridge model trained on a clean hysteresis trajectory and then frozen. Its features are the current reading, two lags, the hour, and the aeration command. The coefficient on the current reading is greater than one, so a level bias passes into the forecast.
+## Cross-block consistency check at transfer ratio 0.70
 
-**Equilibrium gate.** After the aerator has already run for 1.25 h before dawn, the bias estimate is the gap between a first-order asymptote and the nominal night equilibrium. The fit uses the second half of that window, from 0.50 h to 1.25 h, at the nominal transfer coefficient `0.52 / h`. It does not invert the membrane lag, and it does not see the plant's perturbed gain.
+`python run_all_simulations.py --only blocks artifacts` crosses three frozen forecast fits with the original 50, supervision 30 and map 30 scenario banks (440 rollouts). `sim_08_block_comparison.py` exports exact seeds, coefficients, paired effects and the supplementary 3x3 table. All three historical 0.70 blocks already disable both gain multipliers. The effect differs across scenario banks even with a common forecast; this is not a field-calibrated transfer threshold. `blocks` needs existing baseline outputs for subsequent `artifacts`.
 
-The absolute residual sets `q`:
+## Vector figures and stress tables
 
-- `q = 0`: debiased hysteresis, and the forecast may only turn aeration on earlier.
-- `q = 1`: forecast locked out; control stays on the corrected reading.
-- `q = 2`: a negative residual is clamped, a positive residual raises the on-threshold by 1.15 mg/L, and the state is a maintenance flag.
+`python run_all_simulations.py --only visuals` regenerates the matched four-policy energy/hypoxia figure, the implemented supervision workflow, the separate identification diagram, trial-0 two-compartment traces and structural/TOU tables. It reuses the saved 30-draw results and explicitly distinguishes trace thresholds from mean hypoxia. Outputs are vector PDF; numerical trace checks are saved in `results/control_visuals_summary.json`.
 
-A raw reading below 3.0 mg/L forces aeration in every state. The same forced pre-dawn window without this correction is the pulse ablation.
-
-**Network.** The smooth curves are unslotted ALOHA with Poisson arrivals and an independent 1.5% fade loss. The markers are a separate discrete-event count: random phase, one random channel per packet, both packets lost on an overlap. The hybrid marker puts a 15-minute heartbeat and two events per hour on that same timeline. It is not the analytical exponent applied after a heartbeat-only run.
-
-**Buffer.** The replay plays the byte stream, including the front-loaded diagnostic burst. The average-rate fill time is reported beside the replay, not substituted for it.
-
-**FUOTA.** Times are airtime bounds. A 1% duty cycle and an AS923 400 ms dwell with no 1% cap are separate columns. A 10% gateway budget is a design assumption, not a regional rule.
-
-**Cost.** Profile I is local hysteresis cleaned every 7 days. Profile II is the equilibrium gate cleaned every 14 days. Profile III is the cloud forecast on a 14-day clean plus a communications charge. Annual aeration electricity is the average of the positive-drift and negative-drift 30-day totals at that profile's own cleaning interval. The 14-day totals are the `N = 200` block, not a second sample. Visit cost, electricity price, probe life, and an energy-year factor are drawn together for Profiles I and II. Communications and Profile III probe life stay at their anchors, so those rows have no Monte Carlo band.
-
-## Numbers in the indexed results
-
-`results/master_simulation_manifest.json` stores the headline values of the files already in `results/`. After a fresh `python run_all_simulations.py`, the same keys are filled from that run and `runtime_seconds` is no longer null. The manuscript was written from this index:
-
-| Quantity | Value |
-| :--- | :--- |
-| Positive drift, 14-day clean, gate vs hysteresis | −12.86 h hypoxia, +33.36 kWh |
-| Of which the identification pulse accounts for | −3.19 h |
-| Gate hypoxia, positive drift | 2.57 h / 30 d |
-| Gate hypoxia, negative drift | 0.00 h / 30 d |
-| Plant transfer coefficient at 0.70× nominal | gate 22.01 h, hysteresis 17.52 h |
-| 7-day hysteresis, positive drift | 3.22 h / 30 d |
-| 120-node delivery, Poisson naive / Poisson hybrid / discrete hybrid | 69.47% / 97.52% / 97.63% |
-| First critical FIFO loss in the replay | 1.21 d |
-| Blended aeration, Profile I / Profile II | 73.73 / 89.23 kWh per 30 d |
-| Point-scenario year Profile I exceeds Profile II | 1.00 |
-| Monte Carlo median of that year | 0.89 |
-
-Loss weights and unit prices are scenario anchors. Changing them reorders the loss column and the cash flow. It does not change the hypoxia hours or the kilowatt-hours.
-
-## Layout
-
-```text
-simulateCode/
-  run_all_simulations.py
-  sim_01_literature_audit.py
-  sim_02_do_drift_control.py
-  sim_03_network_buffer_fuota.py
-  sim_04_tco_sensitivity.py
-  requirements.txt
-  results/
-  figures/
-```
-
-`__pycache__/` is gitignored. No license file is included; add one before a public release.
+The primary-paper closed-loop signal diagram and FWI monitor–reference parity/histogram are also generated by `build_control_visuals.py`. The optional pair export reuses `DataOpen/analyze_open_boundaries.py`; its default numerical audit remains unchanged. Signed and absolute differences are separate quantities.

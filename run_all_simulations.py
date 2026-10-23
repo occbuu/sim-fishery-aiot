@@ -1,26 +1,19 @@
-"""
-Run the four scenario modules and write results/master_simulation_manifest.json.
+"""Run the V3 experiments in dependency order and index their outputs.
 
-  1. sim_01_literature_audit.py       -> Fig 1, Fig 2, literature_readiness_matrix.csv
-  2. sim_02_do_drift_control.py       -> Fig 3, do_drift_control_summary.csv/.json
-  3. sim_03_network_buffer_fuota.py   -> Fig 4, network_fuota_summary.csv/.json
-  4. sim_04_tco_sensitivity.py        -> Fig 5, tco_monte_carlo_summary.csv/.json
-
-Run this file from the simulateCode directory. Module 4 reads the JSON
-written by module 2, so the modules must stay in this order.
+Paths are resolved from this file; any working directory is supported.
+Use --list to inspect modules or --only to select experiments.
 """
 
 from pathlib import Path
 import json
 import time
-from sim_01_literature_audit import run_literature_audit
-from sim_02_do_drift_control import run_do_drift_simulation
-from sim_03_network_buffer_fuota import run_network_buffer_fuota_simulation
-from sim_04_tco_sensitivity import run_tco_simulation
+import argparse
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "results"
-SUITE_VERSION = "full-length-v5"
+SUITE_VERSION = "V3"
 SEED = 20261019
 
 
@@ -105,22 +98,58 @@ def write_manifest(manifest):
 
 
 def main():
+    modules = {
+        'audit': ('sim_01_literature_audit.py', 'Literature evidence and architecture'),
+        'control': ('sim_02_do_drift_control.py', 'DO dynamics and aeration control'),
+        'network': ('sim_03_network_buffer_fuota.py', 'LoRaWAN, buffering and FUOTA'),
+        'cost': ('sim_04_tco_sensitivity.py', 'Lifecycle cost and sensitivity'),
+        'anomaly': ('sim_05_anomaly_cost.py', 'Anomaly detection and Vietnam costs'),
+        'robustness': ('sim_06_control_robustness.py', 'Control stress, identification and electricity'),
+        'boundary': ('sim_07_transfer_boundary.py', 'Independent paired transfer-response map'),
+        'blocks': ('sim_08_block_comparison.py', 'Cross forecast seeds and scenario banks at ratio 0.70'),
+        'artifacts': ('build_control_artifacts.py', 'Primary control tables and transfer figure'),
+        'visuals': ('build_control_visuals.py', 'Matched policy figures and supplementary structural/TOU evidence'),
+    }
+    parser = argparse.ArgumentParser(description='V3 aquaculture simulation suite')
+    parser.add_argument('--list', action='store_true', help='Show available experiments without running them')
+    parser.add_argument('--only', nargs='+', choices=modules, help='Run selected experiments in dependency order')
+    args = parser.parse_args()
+    if args.list:
+        for name, (script, description) in modules.items():
+            print(f'{name:12} {script:36} {description}')
+        return
     t0 = time.time()
     print("=" * 72)
     print("RUNNING AQUACULTURE EDGE AI DEPLOYMENT READINESS SIMULATION SUITE")
     print("=" * 72)
 
-    lit_summary = run_literature_audit()
-    do_summary, _clean_sweep = run_do_drift_simulation()
-    net_summary = run_network_buffer_fuota_simulation()
-    tco_summary = run_tco_simulation()
+    selected = set(args.only or modules)
+    for name, (script, _) in modules.items():
+        if name in selected:
+            print(f'Running {name}: {script}', flush=True)
+            subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT, check=True)
+
+    paths = ['literature_audit_summary.json', 'do_drift_control_summary.json',
+             'network_fuota_summary.json', 'tco_monte_carlo_summary.json']
+    if not all((RESULTS_DIR / path).exists() for path in paths):
+        print('Selected experiments completed. Run the full suite to create the master manifest.')
+        return
+    lit_summary, do_summary, net_summary, tco_summary = [
+        json.loads((RESULTS_DIR / path).read_text(encoding='utf-8')) for path in paths
+    ]
 
     master_manifest = build_manifest(
         lit_summary, do_summary, net_summary, tco_summary, round(time.time() - t0, 2),
     )
+    master_manifest['executed_modules'] = [name for name in modules if name in selected]
+    master_manifest['execution_scope'] = 'full' if len(selected) == len(modules) else 'partial; other outputs reused'
+    master_manifest['files'].update(anomaly_cost='results/anomaly_cost_summary.json',
+                                    robustness='results/control_robustness_summary.json',
+                                    transfer_boundary='results/transfer_boundary_summary.json',
+                                    block_comparison='results/block_comparison_summary.json')
     manifest_path = write_manifest(master_manifest)
     print("=" * 72)
-    print(f"ALL SIMULATIONS COMPLETED IN {master_manifest['runtime_seconds']} s")
+    print(f"SELECTED SIMULATIONS COMPLETED IN {master_manifest['runtime_seconds']} s")
     print(f"Manifest written to: {manifest_path}")
     print("=" * 72)
 

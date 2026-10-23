@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-21",
+  "currency": "VND, constant scenario prices; not supplier quotations",
+  "electricity_vnd_kwh": 2204.0655,
+  "electricity_note": "Historical EVN average effective 2025-05-10, excluding VAT; not a verified 2026 aquaculture tariff. Replace with farm invoice.",
+  "scenario_usd_vnd": 25000,
+  "source_do_price_usd": 169,
+  "source_do_url": "https://www.dfrobot.com/product-1628.html",
+  "shared_gateway_vnd": 4000000,
+  "farm_backhaul_annual_vnd": 720000,
+  "visit_vnd": 60000,
+  "annual_consumables_vnd": 600000,
+  "real_discount": 0.06,
+  "electricity_tou": {
+    "rate_source": "https://www.evnhanoi.vn/assets/FileUpload/TaiLieuGiaBanDien/1.pdf",
+    "rate_basis": "Decision 1279/QD-BCT (2025), production below 6 kV, excluding VAT; verify actual contract",
+    "low_vnd_kwh": 1300,
+    "normal_vnd_kwh": 1987,
+    "peak_vnd_kwh": 3640,
+    "schedule_2025": {"low_intervals": [[0,4],[22,24]], "weekday_peak_intervals": [[9.5,11.5],[17,20]]},
+    "schedule_2026": {"low_intervals": [[0,6]], "weekday_peak_intervals": [[17.5,22.5]]},
+    "schedule_2026_source": "https://moit.gov.vn/upload/2005517/20260423/1_QD-BCT_2026_963_30f7a.pdf",
+    "note": "Sunday has no peak period; local Vietnam clock. Rate levels and clock versions are separate scenario inputs."
+  },
+  "profiles": {
+    "Starter": {
+      "bom_vnd": {"do_kit_catalog_conversion": 4225000, "mcu_radio": 550000, "temperature": 150000, "adc_interface": 250000, "current_feedback": 250000, "enclosure_connectors": 650000, "protected_power": 550000, "contactor_interface": 400000, "assembly_test_install": 800000, "landed_cost_allowance": 900000},
+      "probe_replacement_vnd": 4225000, "probe_life_years": 1,
+      "clean_days": 7, "policy": "local_threshold", "electronics_w": 1.0
+    },
+    "Serviceable": {
+      "bom_vnd": {"optical_do_assumed_quote": 8000000, "mcu_radio": 550000, "temperature": 150000, "isolated_rs485": 450000, "current_feedback": 250000, "enclosure_connectors": 650000, "protected_power": 550000, "contactor_interface": 400000, "assembly_test_install": 1000000, "landed_cost_allowance": 1500000},
+      "probe_replacement_vnd": 4000000, "probe_life_years": 2,
+      "clean_days": 14, "policy": "proposed", "electronics_w": 1.5
+    }
+  }
+}

@@ -234,7 +234,13 @@ def _forecast(y, u_prev, hod, k, coef):
     return float(feat @ coef)
 
 
-def rollout(scenario, policy, clean_interval_days, coef):
+def rollout(scenario, policy, clean_interval_days, coef, supervisor=None):
+    """Pond rollout with optional observation stress and control supervision.
+
+    supervisor receives measurements and candidate commands only, never latent
+    x/b/K. Optional equal-volume layers are a structural stress model, not a
+    calibrated hydrodynamic extension. Existing scenario keys preserve outputs.
+    """
     hod = scenario["hour_of_day"]
     do_sat = scenario["do_sat"]
     solar = scenario["solar_factor"]
@@ -254,10 +260,14 @@ def rollout(scenario, policy, clean_interval_days, coef):
     u_diag = np.zeros(TOTAL_STEPS)
     b_hat_tr = np.zeros(TOTAL_STEPS)
     q_state = np.zeros(TOTAL_STEPS, dtype=int)
+    raw_y = np.zeros(TOTAL_STEPS)
+    bottom = np.zeros(TOTAL_STEPS) if 'two_layer_exchange' in scenario else None
 
     x[0] = 5.8
     x_lag[0] = 5.8
     y[0] = 5.8
+    raw_y[0] = 5.8
+    if bottom is not None: bottom[0] = 5.8
 
     time_since_clean = 0.0
     aerator_on = 0
@@ -284,7 +294,12 @@ def rollout(scenario, policy, clean_interval_days, coef):
             photo = 0.0
         resp = R_NOM + 0.06 * np.sin(2 * np.pi * (h - 15.0) / 24.0)
         transfer = KLA_NOM + k_aer * aerator_on
-        dx = (photo - resp + transfer * (do_sat[k] - x[k - 1])) * DT_HOURS + proc[k]
+        if bottom is None:
+            dx = (photo - resp + transfer * (do_sat[k] - x[k - 1])) * DT_HOURS + proc[k]
+        else:
+            exchange=scenario['two_layer_exchange']*(bottom[k-1]-x[k-1])
+            dx = (2*photo-resp+2*transfer*(do_sat[k]-x[k-1])+exchange)*DT_HOURS+proc[k]
+            bottom[k]=float(np.clip(bottom[k-1]+(-resp-exchange)*DT_HOURS+proc[k],.8,14.))
         xk = x[k - 1] + dx
         x[k] = float(np.clip(xk, 0.8, 14.0))
 
@@ -299,6 +314,10 @@ def rollout(scenario, policy, clean_interval_days, coef):
         b[k] = bias
         var = SIGMA0 ** 2 + ALPHA_SIGMA * time_since_clean
         y[k] = x_lag[k] + bias + np.sqrt(var) * meas[k]
+        if 'measurement_offset' in scenario:
+            y[k] += scenario['measurement_offset'][k]
+        raw_y[k]=y[k]
+        if not np.isfinite(y[k]): y[k]=y[k-1]
 
         # Duration uses the command already applied to the plant (u[k-1]).
         if u[k - 1] == 1:
@@ -391,6 +410,8 @@ def rollout(scenario, policy, clean_interval_days, coef):
         else:
             raise ValueError(policy)
 
+        if supervisor is not None:
+            aerator_on=int(supervisor(k,raw_y[k],aerator_on,b_hat,diag,u[k-1]))
         u[k] = aerator_on
         u_diag[k] = diag
 
@@ -438,6 +459,9 @@ def rollout(scenario, policy, clean_interval_days, coef):
         "u": u,
         "b_hat": b_hat_tr,
         "q": q_state,
+        "raw_y": raw_y,
+        "bottom_hypoxia_hours": float(np.sum(bottom<DO_CRIT)*DT_HOURS) if bottom is not None else None,
+        "bottom": bottom,
     }
 
 

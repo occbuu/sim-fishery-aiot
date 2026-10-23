@@ -1,0 +1,189 @@
+{
+  "frontier": [
+    {
+      "gain": 0.7,
+      "method": "local_threshold",
+      "n": 30,
+      "energy": 45.44833333333333,
+      "hypoxia": 18.316666666666666
+    },
+    {
+      "gain": 0.7,
+      "method": "proposed",
+      "n": 30,
+      "energy": 58.31833333333334,
+      "hypoxia": 22.68611111111111
+    },
+    {
+      "gain": 0.7,
+      "method": "veto",
+      "n": 30,
+      "energy": 65.27277777777778,
+      "hypoxia": 13.288888888888888
+    },
+    {
+      "gain": 0.7,
+      "method": "supervised",
+      "n": 30,
+      "energy": 373.16888888888894,
+      "hypoxia": 1.2444444444444442
+    },
+    {
+      "gain": 1.0,
+      "method": "local_threshold",
+      "n": 30,
+      "energy": 33.26277777777777,
+      "hypoxia": 16.355555555555558
+    },
+    {
+      "gain": 1.0,
+      "method": "proposed",
+      "n": 30,
+      "energy": 64.9,
+      "hypoxia": 2.180555555555556
+    },
+    {
+      "gain": 1.0,
+      "method": "veto",
+      "n": 30,
+      "energy": 65.0038888888889,
+      "hypoxia": 2.1666666666666665
+    },
+    {
+      "gain": 1.0,
+      "method": "supervised",
+      "n": 30,
+      "energy": 379.92777777777786,
+      "hypoxia": 0.04166666666666666
+    },
+    {
+      "gain": 1.3,
+      "method": "local_threshold",
+      "n": 30,
+      "energy": 26.64444444444444,
+      "hypoxia": 15.094444444444441
+    },
+    {
+      "gain": 1.3,
+      "method": "proposed",
+      "n": 30,
+      "energy": 89.46055555555556,
+      "hypoxia": 0.1583333333333333
+    },
+    {
+      "gain": 1.3,
+      "method": "veto",
+      "n": 30,
+      "energy": 89.46055555555556,
+      "hypoxia": 0.1583333333333333
+    },
+    {
+      "gain": 1.3,
+      "method": "supervised",
+      "n": 30,
+      "energy": 407.3727777777778,
+      "hypoxia": 0.0
+    }
+  ],
+  "structural_trace_metrics": [
+    {
+      "exchange": 0.2,
+      "method": "local_threshold",
+      "trial": 0,
+      "seed": 20264021,
+      "hidden_hours": 19.833333333333332
+    },
+    {
+      "exchange": 0.2,
+      "method": "supervised",
+      "trial": 0,
+      "seed": 20264021,
+      "hidden_hours": 0.0
+    },
+    {
+      "exchange": 1.0,
+      "method": "local_threshold",
+      "trial": 0,
+      "seed": 20264021,
+      "hidden_hours": 0.0
+    },
+    {
+      "exchange": 1.0,
+      "method": "supervised",
+      "trial": 0,
+      "seed": 20264021,
+      "hidden_hours": 0.0
+    },
+    {
+      "exchange": 3.0,
+      "method": "local_threshold",
+      "trial": 0,
+      "seed": 20264021,
+      "hidden_hours": 0.0
+    },
+    {
+      "exchange": 3.0,
+      "method": "supervised",
+      "trial": 0,
+      "seed": 20264021,
+      "hidden_hours": 0.0
+    }
+  ],
+  "field_reference": {
+    "rows": 48,
+    "ponds": 17,
+    "dates": 12,
+    "published_difference_mismatches": 0,
+    "absolute_do": {
+      "n": 48,
+      "median": 0.6599999999999997,
+      "q1": 0.28500000000000014,
+      "q3": 1.5000000000000002,
+      "mean": 0.9260416666666665,
+      "minimum": 0.020000000000000018,
+      "maximum": 3.4200000000000004
+    },
+    "signed_do": {
+      "n": 48,
+      "median": -0.24,
+      "q1": -1.2425000000000002,
+      "q3": 0.30000000000000027,
+      "mean": -0.4089583333333333,
+      "minimum": -3.4200000000000004,
+      "maximum": 2.63
+    },
+    "absolute_do_above_0_5": 27,
+    "absolute_do_above_1": 17,
+    "absolute_ph": {
+      "n": 47,
+      "median": 0.2400000000000002,
+      "q1": 0.09999999999999964,
+      "q3": 0.34500000000000064,
+      "mean": 0.25999999999999995,
+      "minimum": 0.0,
+      "maximum": 1.3699999999999992
+    },
+    "signed_ph": {
+      "n": 47,
+      "median": 0.2400000000000002,
+      "q1": 0.08499999999999996,
+      "q3": 0.33999999999999986,
+      "mean": 0.19021276595744677,
+      "minimum": -1.3699999999999992,
+      "maximum": 0.6899999999999995
+    },
+    "absolute_temperature": {
+      "n": 48,
+      "median": 0.10000000000000142,
+      "q1": 0.0749999999999984,
+      "q3": 0.20000000000000284,
+      "mean": 0.20812499999999998,
+      "minimum": 0.0,
+      "maximum": 1.8399999999999999
+    },
+    "salinity_column": false,
+    "aeration_command_column": false,
+    "power_column": false
+  },
+  "inference": "Matched policy means and pointwise intervals; finite-policy nondominance, not a globally optimized frontier. Trace trial 0 is illustrative; separate table averages 30 draws. Not field measurements."
+}

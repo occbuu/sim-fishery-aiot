@@ -1,0 +1,681 @@
+{
+  "seed": 20261021,
+  "closed_loop": {
+    "n": 30,
+    "residual_threshold": 3.605718254100173,
+    "summary": [
+      {
+        "case": "gain_0.7",
+        "method": "local_threshold",
+        "hypoxia": {
+          "mean": 18.316666666666666,
+          "ci95_bootstrap": [
+            16.133263888888887,
+            20.63895833333333
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 45.44833333333334,
+          "ci95_bootstrap": [
+            42.42944444444444,
+            48.52833333333332
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_0.7",
+        "method": "proposed",
+        "hypoxia": {
+          "mean": 22.68611111111111,
+          "ci95_bootstrap": [
+            19.547083333333337,
+            26.180624999999996
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 58.31833333333334,
+          "ci95_bootstrap": [
+            55.898333333333326,
+            60.76277777777778
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_0.7",
+        "method": "veto",
+        "hypoxia": {
+          "mean": 13.288888888888888,
+          "ci95_bootstrap": [
+            11.441666666666666,
+            15.175069444444444
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 65.27277777777778,
+          "ci95_bootstrap": [
+            62.272069444444455,
+            68.34055555555554
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_0.7",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 1.2444444444444442,
+          "ci95_bootstrap": [
+            0.7583333333333334,
+            1.8138888888888889
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 373.16888888888894,
+          "ci95_bootstrap": [
+            365.4196944444445,
+            380.88187500000004
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.0",
+        "method": "local_threshold",
+        "hypoxia": {
+          "mean": 16.355555555555558,
+          "ci95_bootstrap": [
+            14.633333333333331,
+            18.175069444444443
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 33.26277777777777,
+          "ci95_bootstrap": [
+            31.06888888888889,
+            35.46904166666666
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.0",
+        "method": "proposed",
+        "hypoxia": {
+          "mean": 2.180555555555556,
+          "ci95_bootstrap": [
+            1.475,
+            2.961111111111111
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 64.9,
+          "ci95_bootstrap": [
+            61.94191666666666,
+            67.85777777777778
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.0",
+        "method": "veto",
+        "hypoxia": {
+          "mean": 2.1666666666666665,
+          "ci95_bootstrap": [
+            1.4555555555555557,
+            2.947222222222222
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 65.0038888888889,
+          "ci95_bootstrap": [
+            61.97247222222221,
+            67.96808333333334
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.0",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 0.041666666666666664,
+          "ci95_bootstrap": [
+            0.0,
+            0.11944444444444444
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 379.9277777777778,
+          "ci95_bootstrap": [
+            372.6248472222222,
+            387.1521805555557
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.3",
+        "method": "local_threshold",
+        "hypoxia": {
+          "mean": 15.094444444444441,
+          "ci95_bootstrap": [
+            13.358263888888889,
+            16.944513888888885
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 26.64444444444444,
+          "ci95_bootstrap": [
+            24.939444444444444,
+            28.380152777777774
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.3",
+        "method": "proposed",
+        "hypoxia": {
+          "mean": 0.1583333333333333,
+          "ci95_bootstrap": [
+            0.03888888888888888,
+            0.31666666666666665
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 89.46055555555556,
+          "ci95_bootstrap": [
+            84.69373611111111,
+            94.06863888888888
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.3",
+        "method": "veto",
+        "hypoxia": {
+          "mean": 0.1583333333333333,
+          "ci95_bootstrap": [
+            0.03888888888888888,
+            0.31666666666666665
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 89.46055555555556,
+          "ci95_bootstrap": [
+            84.69373611111111,
+            94.06863888888888
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.3",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 0.0,
+          "ci95_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 407.3727777777778,
+          "ci95_bootstrap": [
+            399.3120694444446,
+            415.50666666666655
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "dropout",
+        "method": "proposed",
+        "hypoxia": {
+          "mean": 2.416666666666666,
+          "ci95_bootstrap": [
+            1.4416666666666667,
+            3.5555555555555554
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 66.33611111111112,
+          "ci95_bootstrap": [
+            61.31858333333333,
+            71.70166666666665
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "dropout",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 0.17499999999999996,
+          "ci95_bootstrap": [
+            0.06666666666666667,
+            0.3194444444444445
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 387.7133333333332,
+          "ci95_bootstrap": [
+            379.50595833333335,
+            395.92681944444445
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "negative_drift",
+        "method": "proposed",
+        "hypoxia": {
+          "mean": 0.0,
+          "ci95_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 112.7622222222222,
+          "ci95_bootstrap": [
+            107.17055555555557,
+            118.45823611111113
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "negative_drift",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 0.0,
+          "ci95_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 491.6266666666667,
+          "ci95_bootstrap": [
+            479.9846944444444,
+            502.7919722222223
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "two_layer_0.2",
+        "method": "local_threshold",
+        "hypoxia": {
+          "mean": 26.608333333333338,
+          "ci95_bootstrap": [
+            23.66638888888889,
+            29.649999999999995
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 38.44500000000001,
+          "ci95_bootstrap": [
+            36.00040277777778,
+            40.90197222222221
+          ],
+          "n": 30
+        },
+        "bottom_hypoxia": {
+          "mean": 321.47222222222223,
+          "ci95_bootstrap": [
+            312.43006944444437,
+            330.54729166666664
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "two_layer_0.2",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 0.0,
+          "ci95_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 585.9516666666667,
+          "ci95_bootstrap": [
+            576.3874722222223,
+            595.7665694444446
+          ],
+          "n": 30
+        },
+        "bottom_hypoxia": {
+          "mean": 35.99999999999999,
+          "ci95_bootstrap": [
+            28.388819444444444,
+            44.25298611111111
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "two_layer_1.0",
+        "method": "local_threshold",
+        "hypoxia": {
+          "mean": 20.71111111111111,
+          "ci95_bootstrap": [
+            17.844375,
+            23.67222222222222
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 33.55611111111111,
+          "ci95_bootstrap": [
+            31.313027777777776,
+            35.76222222222223
+          ],
+          "n": 30
+        },
+        "bottom_hypoxia": {
+          "mean": 46.43333333333333,
+          "ci95_bootstrap": [
+            41.666319444444426,
+            51.014930555555544
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "two_layer_1.0",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 0.01111111111111111,
+          "ci95_bootstrap": [
+            0.0,
+            0.03333333333333333
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 406.77388888888885,
+          "ci95_bootstrap": [
+            398.2363611111112,
+            415.65348611111114
+          ],
+          "n": 30
+        },
+        "bottom_hypoxia": {
+          "mean": 0.4194444444444444,
+          "ci95_bootstrap": [
+            0.1361111111111111,
+            0.8083333333333332
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "two_layer_3.0",
+        "method": "local_threshold",
+        "hypoxia": {
+          "mean": 17.458333333333332,
+          "ci95_bootstrap": [
+            14.66645833333333,
+            20.441666666666666
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 33.543888888888894,
+          "ci95_bootstrap": [
+            31.087069444444445,
+            36.00666666666667
+          ],
+          "n": 30
+        },
+        "bottom_hypoxia": {
+          "mean": 24.727777777777778,
+          "ci95_bootstrap": [
+            21.063541666666666,
+            28.622777777777767
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "two_layer_3.0",
+        "method": "supervised",
+        "hypoxia": {
+          "mean": 0.14444444444444443,
+          "ci95_bootstrap": [
+            0.01111111111111111,
+            0.3166666666666666
+          ],
+          "n": 30
+        },
+        "energy": {
+          "mean": 378.29611111111114,
+          "ci95_bootstrap": [
+            371.5366111111111,
+            384.88999999999993
+          ],
+          "n": 30
+        },
+        "bottom_hypoxia": {
+          "mean": 0.3222222222222222,
+          "ci95_bootstrap": [
+            0.10833333333333332,
+            0.5944444444444444
+          ],
+          "n": 30
+        }
+      }
+    ],
+    "paired_supervised_minus_original": [
+      {
+        "case": "gain_0.7",
+        "hypoxia_difference": {
+          "mean": -21.44166666666667,
+          "ci95_bootstrap": [
+            -24.808333333333337,
+            -18.385694444444454
+          ],
+          "n": 30
+        },
+        "energy_difference": {
+          "mean": 314.8505555555556,
+          "ci95_bootstrap": [
+            308.0485833333334,
+            322.02545833333335
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.0",
+        "hypoxia_difference": {
+          "mean": -2.1388888888888884,
+          "ci95_bootstrap": [
+            -2.9195138888888885,
+            -1.4361111111111111
+          ],
+          "n": 30
+        },
+        "energy_difference": {
+          "mean": 315.0277777777777,
+          "ci95_bootstrap": [
+            307.72438888888894,
+            322.7584861111111
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "gain_1.3",
+        "hypoxia_difference": {
+          "mean": -0.1583333333333333,
+          "ci95_bootstrap": [
+            -0.31666666666666665,
+            -0.03888888888888888
+          ],
+          "n": 30
+        },
+        "energy_difference": {
+          "mean": 317.9122222222222,
+          "ci95_bootstrap": [
+            308.6962083333334,
+            327.6600555555556
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "dropout",
+        "hypoxia_difference": {
+          "mean": -2.2416666666666663,
+          "ci95_bootstrap": [
+            -3.4111111111111105,
+            -1.2472222222222225
+          ],
+          "n": 30
+        },
+        "energy_difference": {
+          "mean": 321.3772222222223,
+          "ci95_bootstrap": [
+            310.44963888888884,
+            332.33459722222227
+          ],
+          "n": 30
+        }
+      },
+      {
+        "case": "negative_drift",
+        "hypoxia_difference": {
+          "mean": 0.0,
+          "ci95_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "n": 30
+        },
+        "energy_difference": {
+          "mean": 378.8644444444445,
+          "ci95_bootstrap": [
+            365.2242916666667,
+            392.0057777777777
+          ],
+          "n": 30
+        }
+      }
+    ]
+  },
+  "dual_rate": [
+    {
+      "tau_h": 0.0,
+      "n": 100,
+      "gain_mae_h_inv": 0.004699220264071697,
+      "bias_mae_mg_l": 0.016346979156651103
+    },
+    {
+      "tau_h": 0.08,
+      "n": 100,
+      "gain_mae_h_inv": 0.013413397814704388,
+      "bias_mae_mg_l": 0.02997155234218402
+    },
+    {
+      "tau_h": 0.63,
+      "n": 100,
+      "gain_mae_h_inv": 0.1515487865922985,
+      "bias_mae_mg_l": 0.6011700572217046
+    }
+  ],
+  "economics": {
+    "tou": [
+      {
+        "profile": "Starter",
+        "schedule": "2025",
+        "trace_aer_kwh_year": 870.8088888888899,
+        "effective_aer_tariff_vnd_kwh": 1870.9387807377027,
+        "trace_total_energy_vnd_year": 1647717.4751190473,
+        "repriced_annual_vnd": 9770381.297886599,
+        "tco5_6pond_vnd": 50548067.01705271,
+        "offpeak_aer_share": 0.2725836748633879
+      },
+      {
+        "profile": "Starter",
+        "schedule": "2026",
+        "trace_aer_kwh_year": 870.8088888888899,
+        "effective_aer_tariff_vnd_kwh": 1978.593237704916,
+        "trace_total_energy_vnd_year": 1741463.9331746032,
+        "repriced_annual_vnd": 9866952.549084943,
+        "tco5_6pond_vnd": 50954860.25832738,
+        "offpeak_aer_share": 0.3510075136612015
+      },
+      {
+        "profile": "Serviceable",
+        "schedule": "2025",
+        "trace_aer_kwh_year": 1053.3798611111113,
+        "effective_aer_tariff_vnd_kwh": 1890.8940179989409,
+        "trace_total_energy_vnd_year": 2019560.7094841267,
+        "repriced_annual_vnd": 6364831.169964506,
+        "tco5_6pond_vnd": 40977650.98826501,
+        "offpeak_aer_share": 0.2197988353626259
+      },
+      {
+        "profile": "Serviceable",
+        "schedule": "2026",
+        "trace_aer_kwh_year": 1053.3798611111113,
+        "effective_aer_tariff_vnd_kwh": 1830.0956061408153,
+        "trace_total_energy_vnd_year": 1955516.8868452383,
+        "repriced_annual_vnd": 6298826.488768283,
+        "tco5_6pond_vnd": 40699615.259516224,
+        "offpeak_aer_share": 0.5471678136580174
+      }
+    ],
+    "cooperative": [
+      {
+        "households": 10,
+        "ponds_per_household": 1,
+        "reference_meter_assumed_vnd": 15000000.0,
+        "gateway_plus_reference_share_vnd": 1900000.0,
+        "annual_reference_backhaul_share_vnd": 222000.0,
+        "weekly_reference_route_hours": 3.3333333333333335,
+        "annual_reference_visit_count": 521.4285714285714,
+        "note": "Does not replace continuous nodes, routine cleaning, travel cost, backup reference or coverage survey. Meter cost/service are unquoted assumptions."
+      },
+      {
+        "households": 20,
+        "ponds_per_household": 1,
+        "reference_meter_assumed_vnd": 15000000.0,
+        "gateway_plus_reference_share_vnd": 950000.0,
+        "annual_reference_backhaul_share_vnd": 111000.0,
+        "weekly_reference_route_hours": 6.666666666666667,
+        "annual_reference_visit_count": 1042.857142857143,
+        "note": "Does not replace continuous nodes, routine cleaning, travel cost, backup reference or coverage survey. Meter cost/service are unquoted assumptions."
+      }
+    ]
+  },
+  "runtime_s": 63.314386400044896
+}

@@ -1,8 +1,8 @@
 {
-  "suite_version": "full-length-v5",
+  "suite_version": "V3",
   "execution_seed": 20261019,
-  "runtime_seconds": null,
-  "runtime_note": "Indexed from the result files already in results/. A fresh run of run_all_simulations.py replaces this with a measured runtime.",
+  "runtime_seconds": 0.13,
+  "runtime_note": null,
   "epistemological_note": "Outputs are reproducible scenario calculations: a mechanistic closed-loop pond model with paired controllers, an ALOHA formula checked by a periodic discrete-event model of heartbeat and event packets on one timeline, a byte-level ring-buffer replay, FUOTA airtime bounds, and a Monte Carlo cash-flow model linked to the simulated aeration energy. None of these outputs are wet-pond measurements.",
   "files": {
     "literature_audit": "results/literature_audit_summary.json",
@@ -10,7 +10,11 @@
     "do_drift_control": "results/do_drift_control_summary.json",
     "network_buffer_fuota": "results/network_fuota_summary.json",
     "tco_monte_carlo": "results/tco_monte_carlo_summary.json",
-    "figures": "figures/fig1_architecture_readiness.pdf through fig5_tco_monte_carlo_sensitivity.pdf"
+    "figures": "figures/fig1_architecture_readiness.pdf through fig5_tco_monte_carlo_sensitivity.pdf",
+    "anomaly_cost": "results/anomaly_cost_summary.json",
+    "robustness": "results/control_robustness_summary.json",
+    "transfer_boundary": "results/transfer_boundary_summary.json",
+    "block_comparison": "results/block_comparison_summary.json"
   },
   "literature_audit_anchors": 15,
   "headline": {
@@ -43,5 +47,9 @@
       264.6,
       679.3
     ]
-  }
+  },
+  "executed_modules": [
+    "artifacts"
+  ],
+  "execution_scope": "partial; other outputs reused"
 }

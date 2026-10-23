@@ -84,12 +84,14 @@ def run_literature_audit():
 
     summary = {
         "study_count": len(STUDIES),
-        "note": "Purposive evidence anchors (not a PRISMA systematic sample). Scores reflect documented evidence in examined study records.",
+        "note": "Single-analyst descriptive coding of 15 purposive anchors; no screened denominator, independent second rater or field-prevalence inference.",
         "dimensions": {
             DIMENSIONS[i].replace("\n", " "): {
                 "mean_score_0_to_3": round(float(dim_means[i]), 2),
                 "pct_evaluated_ge_2": round(float(dim_ge2[i]), 1),
                 "pct_rigorous_eq_3": round(float(dim_eq3[i]), 1),
+                "count_evaluated_ge_2": int((matrix[:,i]>=2).sum()),
+                "count_rigorous_eq_3": int((matrix[:,i]==3).sum()),
             }
             for i in range(len(DIMENSIONS))
         },
@@ -133,20 +135,21 @@ def run_literature_audit():
     x = np.arange(len(DIMENSIONS))
     short_dims = ["D1\n(Meas.)", "D2\n(Model)", "D3\n(Fault)", "D4\n(Res.)", "D5\n(TCO)", "D6\n(Trace.)"]
     w = 0.36
-    b1 = ax1.bar(x - w/2, dim_ge2, width=w, color="#457B9D", edgecolor="#1D3557", label="Score >= 2 (Component+)")
-    b2 = ax1.bar(x + w/2, dim_eq3, width=w, color="#E63946", edgecolor="#1D3557", label="Score = 3 (Field/Ref Verified)")
+    b1 = ax1.bar(x - w/2, (matrix>=2).sum(axis=0), width=w, color="#457B9D", edgecolor="#1D3557", label="Score >= 2 (Component+)")
+    b2 = ax1.bar(x + w/2, (matrix==3).sum(axis=0), width=w, color="#E63946", edgecolor="#1D3557", label="Score = 3 (Field/Ref Verified)")
     ax1.set_xticks(x)
     ax1.set_xticklabels(short_dims, fontsize=8.0, fontweight="bold")
-    ax1.set_ylabel("Anchor Studies (%)", fontsize=8.8)
-    ax1.set_ylim(0, 108)
+    ax1.set_ylabel("Coded documents (out of 15)", fontsize=8.8)
+    ax1.set_ylim(0, 16)
+    ax1.set_yticks([0,3,6,9,12,15])
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
-    ax1.set_title("(b) Evidence Asymmetry Across Readiness Dimensions", fontsize=9.4, fontweight="bold")
+    ax1.set_title("(b) Single-Analyst Counts: 15 Selected Documents", fontsize=9.4, fontweight="bold")
     ax1.legend(loc="upper right", frameon=True, fontsize=7.6)
     for bar in b1:
-        ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 2, f"{bar.get_height():.0f}%",
+        ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + .3, f"{bar.get_height():.0f}",
                  ha="center", va="bottom", fontsize=7.2, color="#1D3557")
     for bar in b2:
-        ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 2, f"{bar.get_height():.0f}%",
+        ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height() + .3, f"{bar.get_height():.0f}",
                  ha="center", va="bottom", fontsize=7.2, color="#9B1B26", fontweight="bold")
 
     ax2 = fig.add_subplot(gs_right[1, 0])

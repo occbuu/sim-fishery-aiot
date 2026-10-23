@@ -1,0 +1,505 @@
+{
+  "seed": 20261021,
+  "draw_seed_offset": 8000,
+  "draws_per_gain": 30,
+  "gains": [
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2,
+    1.25,
+    1.3,
+    1.35,
+    1.4
+  ],
+  "forecast_training_seed": 20261019,
+  "source": "Uncalibrated numerical pond; no measured aeration-input/fouling-reference dataset available.",
+  "summary": [
+    {
+      "gain": 0.6,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": 13.244444444444445,
+      "hypoxia_difference_ci95": [
+        9.733125,
+        16.844513888888887
+      ],
+      "energy_difference_mean": 5.836111111111112,
+      "fraction_draws_more_hypoxia": 0.9333333333333333,
+      "hypoxia_mean": 30.886111111111116,
+      "hysteresis_hypoxia_mean": 17.641666666666666
+    },
+    {
+      "gain": 0.6,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -3.3944444444444453,
+      "hypoxia_difference_ci95": [
+        -5.041666666666665,
+        -2.0277777777777777
+      ],
+      "energy_difference_mean": 17.392222222222223,
+      "fraction_draws_more_hypoxia": 0.13333333333333333,
+      "hypoxia_mean": 14.247222222222224,
+      "hysteresis_hypoxia_mean": 17.641666666666666
+    },
+    {
+      "gain": 0.65,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": 6.752777777777777,
+      "hypoxia_difference_ci95": [
+        3.7943750000000005,
+        9.861180555555555
+      ],
+      "energy_difference_mean": 10.584444444444443,
+      "fraction_draws_more_hypoxia": 0.6666666666666666,
+      "hypoxia_mean": 24.491666666666667,
+      "hysteresis_hypoxia_mean": 17.738888888888884
+    },
+    {
+      "gain": 0.65,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -4.211111111111111,
+      "hypoxia_difference_ci95": [
+        -5.6499999999999995,
+        -2.9443750000000013
+      ],
+      "energy_difference_mean": 18.645,
+      "fraction_draws_more_hypoxia": 0.06666666666666667,
+      "hypoxia_mean": 13.527777777777777,
+      "hysteresis_hypoxia_mean": 17.738888888888884
+    },
+    {
+      "gain": 0.7,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": 1.4749999999999994,
+      "hypoxia_difference_ci95": [
+        -1.000486111111111,
+        3.824999999999999
+      ],
+      "energy_difference_mean": 13.42611111111111,
+      "fraction_draws_more_hypoxia": 0.5666666666666667,
+      "hypoxia_mean": 19.372222222222216,
+      "hysteresis_hypoxia_mean": 17.897222222222222
+    },
+    {
+      "gain": 0.7,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -4.675000000000001,
+      "hypoxia_difference_ci95": [
+        -6.150069444444444,
+        -3.3332638888888906
+      ],
+      "energy_difference_mean": 18.871111111111112,
+      "fraction_draws_more_hypoxia": 0.1,
+      "hypoxia_mean": 13.22222222222222,
+      "hysteresis_hypoxia_mean": 17.897222222222222
+    },
+    {
+      "gain": 0.75,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -2.5472222222222225,
+      "hypoxia_difference_ci95": [
+        -5.200486111111112,
+        0.07798611111110818
+      ],
+      "energy_difference_mean": 16.885,
+      "fraction_draws_more_hypoxia": 0.3,
+      "hypoxia_mean": 14.808333333333334,
+      "hysteresis_hypoxia_mean": 17.355555555555554
+    },
+    {
+      "gain": 0.75,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -5.7972222222222225,
+      "hypoxia_difference_ci95": [
+        -7.727916666666667,
+        -4.160833333333337
+      ],
+      "energy_difference_mean": 19.17666666666667,
+      "fraction_draws_more_hypoxia": 0.06666666666666667,
+      "hypoxia_mean": 11.558333333333332,
+      "hysteresis_hypoxia_mean": 17.355555555555554
+    },
+    {
+      "gain": 0.8,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -6.747222222222222,
+      "hypoxia_difference_ci95": [
+        -9.436111111111108,
+        -4.394305555555557
+      ],
+      "energy_difference_mean": 19.378333333333337,
+      "fraction_draws_more_hypoxia": 0.1,
+      "hypoxia_mean": 10.583333333333334,
+      "hysteresis_hypoxia_mean": 17.330555555555556
+    },
+    {
+      "gain": 0.8,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -7.716666666666666,
+      "hypoxia_difference_ci95": [
+        -10.186111111111108,
+        -5.466458333333336
+      ],
+      "energy_difference_mean": 21.150555555555563,
+      "fraction_draws_more_hypoxia": 0.06666666666666667,
+      "hypoxia_mean": 9.613888888888887,
+      "hysteresis_hypoxia_mean": 17.330555555555556
+    },
+    {
+      "gain": 0.85,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -9.963888888888887,
+      "hypoxia_difference_ci95": [
+        -12.37784722222222,
+        -7.6998611111111135
+      ],
+      "energy_difference_mean": 22.886111111111116,
+      "fraction_draws_more_hypoxia": 0.03333333333333333,
+      "hypoxia_mean": 6.849999999999999,
+      "hysteresis_hypoxia_mean": 16.81388888888889
+    },
+    {
+      "gain": 0.85,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -9.92222222222222,
+      "hypoxia_difference_ci95": [
+        -12.308402777777776,
+        -7.699861111111114
+      ],
+      "energy_difference_mean": 23.61333333333334,
+      "fraction_draws_more_hypoxia": 0.03333333333333333,
+      "hypoxia_mean": 6.891666666666667,
+      "hysteresis_hypoxia_mean": 16.81388888888889
+    },
+    {
+      "gain": 0.9,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -11.913888888888891,
+      "hypoxia_difference_ci95": [
+        -14.161249999999999,
+        -9.660972222222227
+      ],
+      "energy_difference_mean": 26.05777777777778,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 4.505555555555556,
+      "hysteresis_hypoxia_mean": 16.41944444444444
+    },
+    {
+      "gain": 0.9,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -11.838888888888887,
+      "hypoxia_difference_ci95": [
+        -14.150069444444444,
+        -9.81375
+      ],
+      "energy_difference_mean": 26.277777777777782,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 4.580555555555555,
+      "hysteresis_hypoxia_mean": 16.41944444444444
+    },
+    {
+      "gain": 0.95,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -12.819444444444441,
+      "hypoxia_difference_ci95": [
+        -15.125069444444442,
+        -10.630486111111113
+      ],
+      "energy_difference_mean": 28.954444444444448,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 3.1666666666666656,
+      "hysteresis_hypoxia_mean": 15.986111111111112
+    },
+    {
+      "gain": 0.95,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -12.477777777777776,
+      "hypoxia_difference_ci95": [
+        -14.85840277777778,
+        -10.188888888888892
+      ],
+      "energy_difference_mean": 28.850555555555555,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 3.508333333333333,
+      "hysteresis_hypoxia_mean": 15.986111111111112
+    },
+    {
+      "gain": 1.0,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -13.311111111111112,
+      "hypoxia_difference_ci95": [
+        -15.405694444444444,
+        -11.294375
+      ],
+      "energy_difference_mean": 31.777777777777775,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 2.524999999999999,
+      "hysteresis_hypoxia_mean": 15.836111111111109
+    },
+    {
+      "gain": 1.0,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -13.258333333333333,
+      "hypoxia_difference_ci95": [
+        -15.300069444444443,
+        -11.305416666666666
+      ],
+      "energy_difference_mean": 31.417222222222218,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 2.5777777777777775,
+      "hysteresis_hypoxia_mean": 15.836111111111109
+    },
+    {
+      "gain": 1.05,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -14.369444444444442,
+      "hypoxia_difference_ci95": [
+        -16.791666666666668,
+        -12.091458333333337
+      ],
+      "energy_difference_mean": 37.748333333333335,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 1.6,
+      "hysteresis_hypoxia_mean": 15.969444444444443
+    },
+    {
+      "gain": 1.05,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -14.324999999999996,
+      "hypoxia_difference_ci95": [
+        -16.87798611111111,
+        -11.916527777777778
+      ],
+      "energy_difference_mean": 37.74222222222223,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 1.6444444444444446,
+      "hysteresis_hypoxia_mean": 15.969444444444443
+    },
+    {
+      "gain": 1.1,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -14.341666666666667,
+      "hypoxia_difference_ci95": [
+        -16.894513888888888,
+        -11.96368055555556
+      ],
+      "energy_difference_mean": 45.38722222222223,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 1.2555555555555558,
+      "hysteresis_hypoxia_mean": 15.597222222222223
+    },
+    {
+      "gain": 1.1,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -14.377777777777776,
+      "hypoxia_difference_ci95": [
+        -16.986180555555556,
+        -11.927777777777777
+      ],
+      "energy_difference_mean": 45.42388888888889,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 1.2194444444444446,
+      "hysteresis_hypoxia_mean": 15.597222222222223
+    },
+    {
+      "gain": 1.15,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -14.972222222222221,
+      "hypoxia_difference_ci95": [
+        -17.54729166666667,
+        -12.613819444444443
+      ],
+      "energy_difference_mean": 50.545,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 1.0027777777777778,
+      "hysteresis_hypoxia_mean": 15.974999999999998
+    },
+    {
+      "gain": 1.15,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -14.972222222222221,
+      "hypoxia_difference_ci95": [
+        -17.51673611111111,
+        -12.616666666666667
+      ],
+      "energy_difference_mean": 50.545,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 1.0027777777777778,
+      "hysteresis_hypoxia_mean": 15.974999999999998
+    },
+    {
+      "gain": 1.2,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -14.988888888888887,
+      "hypoxia_difference_ci95": [
+        -17.430555555555554,
+        -12.736041666666667
+      ],
+      "energy_difference_mean": 55.562222222222225,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.5333333333333333,
+      "hysteresis_hypoxia_mean": 15.522222222222219
+    },
+    {
+      "gain": 1.2,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -14.988888888888887,
+      "hypoxia_difference_ci95": [
+        -17.425208333333334,
+        -12.761111111111111
+      ],
+      "energy_difference_mean": 55.562222222222225,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.5333333333333333,
+      "hysteresis_hypoxia_mean": 15.522222222222219
+    },
+    {
+      "gain": 1.25,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -15.072222222222223,
+      "hypoxia_difference_ci95": [
+        -17.517152777777778,
+        -12.794375
+      ],
+      "energy_difference_mean": 59.77277777777779,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.23611111111111108,
+      "hysteresis_hypoxia_mean": 15.308333333333334
+    },
+    {
+      "gain": 1.25,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -15.072222222222223,
+      "hypoxia_difference_ci95": [
+        -17.508333333333333,
+        -12.844305555555557
+      ],
+      "energy_difference_mean": 59.77277777777779,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.23611111111111108,
+      "hysteresis_hypoxia_mean": 15.308333333333334
+    },
+    {
+      "gain": 1.3,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -15.583333333333334,
+      "hypoxia_difference_ci95": [
+        -18.11951388888889,
+        -13.19159722222222
+      ],
+      "energy_difference_mean": 64.53944444444444,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.10555555555555556,
+      "hysteresis_hypoxia_mean": 15.688888888888888
+    },
+    {
+      "gain": 1.3,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -15.583333333333334,
+      "hypoxia_difference_ci95": [
+        -18.230555555555554,
+        -13.172152777777775
+      ],
+      "energy_difference_mean": 64.53944444444444,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.10555555555555556,
+      "hysteresis_hypoxia_mean": 15.688888888888888
+    },
+    {
+      "gain": 1.35,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -14.969444444444443,
+      "hypoxia_difference_ci95": [
+        -17.44722222222222,
+        -12.647083333333333
+      ],
+      "energy_difference_mean": 68.53,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.03888888888888889,
+      "hysteresis_hypoxia_mean": 15.008333333333333
+    },
+    {
+      "gain": 1.35,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -14.969444444444443,
+      "hypoxia_difference_ci95": [
+        -17.347430555555555,
+        -12.669375000000002
+      ],
+      "energy_difference_mean": 68.53,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.03888888888888889,
+      "hysteresis_hypoxia_mean": 15.008333333333333
+    },
+    {
+      "gain": 1.4,
+      "policy": "proposed",
+      "n": 30,
+      "hypoxia_difference_mean": -14.761111111111111,
+      "hypoxia_difference_ci95": [
+        -17.030555555555555,
+        -12.649861111111111
+      ],
+      "energy_difference_mean": 70.79111111111112,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.04722222222222223,
+      "hysteresis_hypoxia_mean": 14.808333333333334
+    },
+    {
+      "gain": 1.4,
+      "policy": "veto",
+      "n": 30,
+      "hypoxia_difference_mean": -14.761111111111111,
+      "hypoxia_difference_ci95": [
+        -16.980694444444442,
+        -12.605277777777781
+      ],
+      "energy_difference_mean": 70.79111111111112,
+      "fraction_draws_more_hypoxia": 0.0,
+      "hypoxia_mean": 0.04722222222222223,
+      "hysteresis_hypoxia_mean": 14.808333333333334
+    }
+  ],
+  "inference": "Pointwise descriptive paired bootstrap intervals; not simultaneous confidence bands or a certified operating threshold."
+}
