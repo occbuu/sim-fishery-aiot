@@ -1,92 +1,136 @@
-# Numerical aquaculture control study
+# Numerical simulation code
 
-Primary article: `../Paper1_FisheryAIoT_V3/Paper_FisheryAIoT_V3.tex`; extended analyses: `../Paper1_FisheryAIoT_V3/supplementary.tex`.
+Companion code for the paper *Oxygen-Transfer Mismatch and Alarm-Driven Energy Costs in Aquaculture Aeration: A Paired Numerical Control Study*.
 
-The primary experiments are `sim_02_do_drift_control.py`, `sim_06_control_robustness.py`, and `sim_07_transfer_boundary.py`. The last evaluates 17 gains × 30 paired draws × 3 policies (1,530 rollouts). It is not calibration to a real pond. Run `python run_all_simulations.py --only boundary artifacts` to reproduce the new response map and tables using existing baseline outputs. Run `python -m unittest discover -p "test*.py"` for checks. Network, audit, diagnostics and costs are supplementary modules.
+Manuscript: `../Paper1_FisheryAIoT_V3/Paper_FisheryAIoT_V3.tex`.  
+Supplementary material: `../Paper1_FisheryAIoT_V3/supplementary.tex`.  
+Blind manuscript: `../Paper1_FisheryAIoT_V3/Paper_FisheryAIoT_V3_blind.tex`.
 
-# V3 — Aquaculture Edge-AI Simulation Suite
+The scripts reproduce seeded scenario calculations: a mechanistic dissolved-oxygen (DO) pond model, paired aeration policies, a LoRaWAN packet-delivery check, a five-year cost model, a synthetic alarm benchmark, and later sampling checks of the transfer-gain contrast. Saved JSON and CSV files in `results/` are the numbers behind the manuscript tables. Published figures are in `../Paper1_FisheryAIoT_V3/figures/`.
 
-Bộ code cho bản thảo trong `Paper_FisheryAIoT_V3/`: kiểm toán bằng chứng, điều khiển DO, truyền thông, chi phí, phát hiện bất thường và kiểm tra độ bền của hệ thống. Các kết quả là mô phỏng có seed, không phải số đo triển khai ao hoặc thiết bị thực tế. Gói này chỉ tái tạo bản thảo đó.
+Board logs for the ESP8266 and ESP32-S3 decision-kernel checks are outside this folder, in `../Code/HardwareTests_20261030/`. The prospective hardware protocol is `../Paper1_FisheryAIoT_V3/ESP32_VALIDATION_PLAN_VI.md`.
 
-## Chạy nhanh
+## What a reader can do
 
-Từ thư mục gốc dự án:
+1. Read the saved summaries in `results/` without rerunning anything.
+2. Run the 24 unit tests, which check pairing, seeds, and the archived summaries. They finished in under a second on Python 3.14.8.
+3. Regenerate one module, or the full suite. Control, robustness, the transfer map, the block cross, and the replication are the long jobs. A full pass can take well over an hour.
+
+Paths are resolved from each script, so the shell working directory does not matter. A rerun overwrites the matching files in `results/`. Modules that export LaTeX also overwrite tables, and some figures, under `../Paper1_FisheryAIoT_V3/` when that folder is present.
+
+## Layout expected next to this folder
+
+```text
+10_AIoT_Fishery_Review/
+  simulateCode/                      this folder
+  Paper1_FisheryAIoT_V3/             manuscript, figures/, tables/
+  DataOpen/                          public probe-agreement audit
+  build_manuscript_references.py     IEEE bibliography builder
+  Code/HardwareTests_20261030/       board logs, separate from these simulations
+```
+
+`visuals` and `test_observation_sources.py` import `DataOpen`. `artifacts` calls `../build_manuscript_references.py` with no flag. That script rewrites the Paper 1 bibliographies and the blind manuscript, then builds Paper 2 as well. Run `artifacts` only when that rewrite is intended. To refresh Paper 1 alone, use `python build_manuscript_references.py --paper1` from the project root.
+
+## Setup
+
+The archived anomaly summary and the unit tests in this checkout used Python 3.14.8.
+
+From the project root:
 
 ```powershell
 python -m pip install -r simulateCode/requirements.txt
-python simulateCode/run_all_simulations.py --list
-python simulateCode/run_all_simulations.py
 ```
 
-Hoặc từ thư mục `simulateCode`, chạy `python run_all_simulations.py`. Đường dẫn được xác định từ vị trí script nên không phụ thuộc thư mục terminal. Lệnh mặc định chạy đủ sáu phần theo thứ tự phụ thuộc và cập nhật manifest; lỗi ở một phần sẽ dừng lệnh. Chạy lại sẽ ghi đè các kết quả tương ứng.
+`requirements.txt` pins NumPy, SciPy, pandas, Matplotlib, and scikit-learn. pandas is required by the transfer map, the block cross, the replication, the figure builder, and three of the test modules.
 
-Phần điều khiển có nhiều quỹ đạo 30 ngày, bước 5 phút, nên có thể mất hàng chục phút. Các kết quả đã tính sẵn nằm trong `results/` và `figures/`.
+## Inspect the saved results
 
-## Cấu trúc
+Start with `results/master_simulation_manifest.json`. It indexes the core files and records whether the last runner pass was full or partial. The current manifest was written from files already on disk (`execution_scope` is partial). Headline floats in that file are rounded copies of the module summaries; cite the module JSON or CSV when a digit matters.
 
-| Tệp/thư mục | Vai trò |
+| File | Contents |
 | --- | --- |
-| `run_all_simulations.py` | Điểm chạy chung, lựa chọn module và manifest |
-| `sim_01_literature_audit.py` | Ma trận bằng chứng, kiến trúc, Hình 1–2 |
-| `sim_02_do_drift_control.py` | Mô hình DO, biofouling, điều khiển sục khí, Hình 3 |
-| `sim_03_network_buffer_fuota.py` | LoRaWAN, ring buffer, FUOTA, Hình 4 |
-| `sim_04_tco_sensitivity.py` | Chi phí vòng đời, Monte Carlo, Hình 5 |
-| `sim_05_anomaly_cost.py` | Benchmark cảnh báo bất thường và chi phí VND, Hình 6 |
-| `sim_06_control_robustness.py` | Giám sát điều khiển, mô hình hai lớp, nhận dạng, điện theo giờ |
-| `anomaly.py` | ARX residual, CUSUM, Isolation Forest, luật chẩn đoán và quản lý cảnh báo |
-| `config/cost_assumptions.json` | BOM, bảo trì, điện, chiết khấu và các giả định kinh tế |
-| `test_simulations.py` | Kiểm thử nhân quả, cảnh báo, điều khiển và chi phí |
-| `results/` | Kết quả JSON/CSV và bảng LaTeX |
-| `figures/` | Hình PDF/PNG |
+| `literature_readiness_matrix.csv`, `literature_audit_summary.json` | Six-dimension evidence matrix for the purposively selected studies |
+| `do_drift_control_summary.json`, `.csv` | 30-day DO policies, cleaning sweep, transfer-coefficient sensitivity. Seed `20261019` |
+| `network_fuota_summary.json`, `.csv` | Analytical and discrete-event packet delivery, ring-buffer replay, FUOTA airtime bounds |
+| `tco_monte_carlo_summary.json`, `.csv` | Five-year cash flow linked to Module 2 aeration energy |
+| `anomaly_trials.csv`, `anomaly_cost_summary.json`, `cost_table.tex` | Synthetic alarm metrics and VND cost scenarios. Seed `20261021` |
+| `closed_loop_trials.csv`, `tou_trials.csv`, `control_robustness_summary.json` | Supervision stress, two-rate identification, time-of-use electricity. Seed `20261021` |
+| `transfer_boundary_trials.csv`, `transfer_boundary_summary.json` | 17 gains × 30 paired draws × 3 policies (1,530 rollouts) |
+| `block_comparison_trials.csv`, `block_comparison_summary.json` | Three frozen forecasts crossed with three scenario banks at ratio 0.70 (440 rollouts) |
+| `replication_trials.csv`, `replication_summary.json` | Three new 100-draw banks × six ratios × two policies (3,600 rollouts). Seed `20261028` |
+| `control_visuals_summary.json`, `fwi_reference_pairs.csv` | Figure checks and the exported public-probe pairs |
+| `config/cost_assumptions.json` | Bill of materials, maintenance, electricity, and discount inputs |
 
-## Chạy từng phần
+## Reproduce
+
+List the runner modules:
 
 ```powershell
-python simulateCode/run_all_simulations.py --only audit network
-python simulateCode/run_all_simulations.py --only control cost
-python simulateCode/run_all_simulations.py --only anomaly robustness
-python -m unittest discover -s simulateCode -p test_simulations.py
+python simulateCode/run_all_simulations.py --list
 ```
 
-Module được chạy theo thứ tự trong bảng, bất kể thứ tự tham số. `cost` và `anomaly` cần `results/do_drift_control_summary.json` từ `control`; `robustness` cần `results/anomaly_cost_summary.json` từ `anomaly`. Nếu chưa có kết quả phụ thuộc, chạy đủ bộ hoặc chọn thêm module tạo nó. Có thể chạy trực tiếp từng tệp `sim_*.py`.
+From inside `simulateCode`, drop the `simulateCode/` prefix. The runner always executes the selected names in the order below, regardless of the order typed after `--only`. It does not add missing dependencies. If a required JSON or CSV is absent, run the module that creates it first, or run the full suite.
 
-## Đọc kết quả
+```powershell
+python simulateCode/run_all_simulations.py
+python simulateCode/run_all_simulations.py --only audit network
+python simulateCode/run_all_simulations.py --only control cost anomaly robustness
+python simulateCode/run_all_simulations.py --only boundary blocks replication
+python simulateCode/run_all_simulations.py --only artifacts visuals
+```
 
-- `master_simulation_manifest.json`: chỉ mục kết quả, phần vừa chạy và phạm vi thực thi; chạy từng phần có thể dùng lại kết quả sẵn có của phần khác.
-- `literature_readiness_matrix.csv`, `literature_audit_summary.json`: ma trận và tổng hợp bằng chứng.
-- `do_drift_control_summary.json/.csv`: điều khiển DO, lịch vệ sinh và sensitivity.
-- `network_fuota_summary.json/.csv`: xác suất truyền, lưu đệm và airtime.
-- `tco_monte_carlo_summary.json/.csv`: chi phí năm năm và bất định.
-- `anomaly_trials.csv`, `anomaly_cost_summary.json`: precision/recall, độ trễ, false alarms, chi phí VND.
-- `closed_loop_trials.csv`, `tou_trials.csv`, `control_robustness_summary.json`: thử điều khiển, phân tầng DO, nhận dạng và điện theo giờ.
+Any `sim_*.py`, `build_control_artifacts.py`, or `build_control_visuals.py` can also be run directly.
 
-Module 05–06 xuất bảng/hình vào paper V3 khi thư mục paper có trong cấu trúc dự án. Các hình/bảng đã xuất được giữ trong paper để LaTeX có thể biên dịch độc lập. Các module 01–04 lưu hình trong `figures/`.
+| Runner name | Script | Reads before it can finish | Writes |
+| --- | --- | --- | --- |
+| `audit` | `sim_01_literature_audit.py` | — | Evidence matrix and summary; `figures/fig1_architecture_readiness`, `figures/fig2_literature_readiness_audit` |
+| `control` | `sim_02_do_drift_control.py` | — | DO summary; `figures/fig3_do_drift_control_simulation`. Long: many 30-day trajectories at a 5-minute step |
+| `network` | `sim_03_network_buffer_fuota.py` | — | Network summary; `figures/fig4_network_buffer_fuota` |
+| `cost` | `sim_04_tco_sensitivity.py` | `results/do_drift_control_summary.json` | TCO summary; `figures/fig5_tco_monte_carlo_sensitivity` |
+| `anomaly` | `sim_05_anomaly_cost.py` | `results/do_drift_control_summary.json` | Alarm trials, cost summary, `results/cost_table.tex`, `figures/anomaly_event_recall`. Copies tables and Figure 6 into the paper folder when it exists |
+| `robustness` | `sim_06_control_robustness.py` | `results/anomaly_cost_summary.json` | Closed-loop and tariff trials, robustness summary, and `tables/control_robustness.tex`, `electricity_tou.tex`, `dual_rate_identification.tex` in the paper folder |
+| `boundary` | `sim_07_transfer_boundary.py` | Pond model and `Supervisor` from the robustness module | 1,530 paired rollouts; `figures/transfer_boundary.pdf` and `.png` |
+| `blocks` | `sim_08_block_comparison.py` | Pond model only | 440 rollouts; `tables/block_comparison.tex` in the paper folder |
+| `replication` | `sim_09_replication.py` | Original map forecast, frozen from seed `20261019` | 3,600 rollouts; `figures/replication_banks.pdf` in the paper folder |
+| `artifacts` | `build_control_artifacts.py` | The four summaries above, plus `figures/transfer_boundary.pdf` | `tables/primary_control.tex`, `primary_supervision.tex`, `transfer_boundary.tex`, `block_design.tex`, `block_comparison_findings.tex`. Copies the transfer figure into the paper folder, then runs the bibliography builder |
+| `visuals` | `build_control_visuals.py` | `closed_loop_trials.csv`, `tou_trials.csv`, and `../DataOpen` | Paper figures `closed_loop_veto.pdf`, `control_workflow.pdf`, `energy_hypoxia_frontier.pdf`, `two_compartment_traces.pdf`; tables `structural_stress.tex` and `tou_breakdown.tex`; `results/control_visuals_summary.json` |
 
-## Giả định và giới hạn
+`cost` and `anomaly` need the DO summary. `robustness` needs the anomaly summary. `artifacts` needs those results and the transfer-boundary PDF, so run `boundary` before `artifacts` if `figures/transfer_boundary.pdf` is missing. `blocks` and `replication` generate their own rollouts. The master manifest is rewritten only when the literature, DO, network, and TCO summaries all exist.
 
-Mô hình DO dùng cân bằng khối lượng với bias và trễ cảm biến. Các chính sách trên cùng draw dùng chung thời tiết, nhiễu, WAN và lịch vệ sinh; bộ điều khiển không được đọc latent bias. Control seed `20261019`; anomaly/robustness seed `20261021`. Benchmark anomaly dùng 30 seed đánh giá độc lập, tách khỏi seed phát triển; không bỏ thông tin này khi diễn giải kết quả.
+Primary closed-loop comparisons are `control`, `robustness`, and `boundary`. `blocks` and `replication` are the later sampling checks at a fixed forecast. Literature coverage, the network model, lifecycle cost, and the synthetic alarm benchmark are the remaining modules in the same suite.
 
-Cảnh báo là giả thuyết chẩn đoán, không xác nhận nguyên nhân hỏng. Báo cáo đồng thời precision, event overlap, notification recall, độ trễ và false-alarm burden. Hai lớp nước và trễ cảm biến là stress tests với giả định xác định; không chứng nhận an toàn ao thực. TCO phụ thuộc giá/tuổi thọ/bảo trì/biểu điện trong cấu hình, không phải báo giá lắp đặt hoặc lợi nhuận đã xác thực.
+## Tests
 
-Nhận dạng hai mức công suất dùng đầu vào lý tưởng 0.5/1.0; `bank_state_for_capacity` minh họa một bank/hai bank đóng ON ở tốc độ cố định. Không có phần mềm tự tạo mức công suất thứ hai từ một contactor; công suất chuyển oxy cộng tuyến tính, bảo vệ và giới hạn khởi động cần kiểm chứng riêng. Đây là mapping thí nghiệm, không phải driver relay thực.
+From the project root:
 
-## Cross-block consistency check at transfer ratio 0.70
+```powershell
+python -m unittest discover -s simulateCode -p "test_*.py"
+```
 
-`python run_all_simulations.py --only blocks artifacts` crosses three frozen forecast fits with the original 50, supervision 30 and map 30 scenario banks (440 rollouts). `sim_08_block_comparison.py` exports exact seeds, coefficients, paired effects and the supplementary 3x3 table. All three historical 0.70 blocks already disable both gain multipliers. The effect differs across scenario banks even with a common forecast; this is not a field-calibrated transfer threshold. `blocks` needs existing baseline outputs for subsequent `artifacts`.
+| File | What it checks |
+| --- | --- |
+| `test_simulations.py` | Residual causality, alarm management, tariff boundaries, veto behaviour, two-bank staging, cost discounting |
+| `test_boundary.py` | The saved 1,530-row map is complete, and paired differences follow the trial id |
+| `test_block_comparison.py` | Forecasts are crossed with scenario banks; the map-bank diagonal matches the saved 0.70 boundary trials |
+| `test_replication.py` | The three new banks are disjoint from the earlier banks; pooled means match `replication_summary.json` |
+| `test_observation_sources.py` | The optional FWI pair export matches `../DataOpen/results/open_boundary_summary.json` |
 
-## Vector figures and stress tables
+## Design choices that affect interpretation
 
-`python run_all_simulations.py --only visuals` regenerates the matched four-policy energy/hypoxia figure, the implemented supervision workflow, the separate identification diagram, trial-0 two-compartment traces and structural/TOU tables. It reuses the saved 30-draw results and explicitly distinguishes trace thresholds from mean hypoxia. Outputs are vector PDF; numerical trace checks are saved in `results/control_visuals_summary.json`.
+Module 2 integrates a mass-balance DO model for 30 days at a 5-minute step (`288` steps per day). Policies that share a draw receive the same weather, noise, wide-area-network outages, and cleaning calendar. No controller reads the latent fouling bias. The linear forecast is fit on clean-sensor trajectories. The proposed gate estimates bias from the second half of the pre-dawn aeration window at the nominal transfer coefficient, while the plant coefficient is perturbed, so the estimator is an inexact twin. A raw reading below `3.0 mg/L` forces aeration on. That `3.0 mg/L` floor is the numerical evaluation threshold used in the experiments.
 
-The primary-paper closed-loop signal diagram and FWI monitor–reference parity/OLS and difference-versus-mean plot are also generated by `build_control_visuals.py`. The optional pair export reuses `DataOpen/analyze_open_boundaries.py`; its default numerical audit remains unchanged. Signed and absolute differences are separate quantities.
+The transfer map uses gains `0.60, 0.65, …, 1.40` (17 values), 30 draws, and policies `local_threshold`, `proposed`, and `veto`. Draw seeds start at `20261021 + 8000`. Intervals are pointwise paired bootstrap intervals from 5,000 resamples.
 
+The block cross freezes three forecast fits (`original50`, `supervision30`, `map30`) and replays them on the original 50-draw bank, the supervision 30-draw bank, and the map 30-draw bank, all at transfer ratio `0.70` with both gain multipliers off. The same ratio can produce different paired effects on different banks. The replication adds bank offsets `12000`, `13000`, and `14000` to seed `20261028`, six predeclared ratios (`0.60, 0.65, 0.70, 0.75, 0.80, 1.00`), and hysteresis versus gate only. Draws are shared across ratios inside a bank. Banks are pooled within a ratio for the reported mean. Ratios are kept separate for inference.
 
-## Review-triggered sampling replication (2026-10-28)
+The two-rate identification uses ideal inputs `0.5` and `1.0`. `bank_state_for_capacity` maps those two levels onto one bank or two banks at a fixed speed. Oxygen-transfer capacity is added linearly in the experiment. Protection, contactor logic, and start-up limits are outside this mapping.
 
-`python run_all_simulations.py --only replication` runs `sim_09_replication.py`: three new banks of 100 independent draws, six fixed transfer ratios, hysteresis and gate only (3,600 rollouts). The original map forecast remains frozen. `results/replication_trials.csv` records seeds and paired outcomes; `results/replication_summary.json` records 5,000-resample pointwise bootstrap intervals, Monte Carlo SE and the fraction of worse draws. Bank offsets 12000/13000/14000 are added to 20261028. The same seeds are reused across ratios but not pooled across ratios for inference.
+Profile I in the cost model is local hysteresis with a 7-day clean. Profile II is the equilibrium gate with a 14-day clean. Profile III adds a communications subscription to the cloud forecast and a 14-day clean. Annual aeration electricity is the mean of the positive-drift and negative-drift 30-day totals, scaled by `365/30`. Monte Carlo draws that never cross inside five years stay censored. Tariff schedules in `config/cost_assumptions.json` are dated Vietnam scenarios (2026 hours from QD963; rates from QD1279/2025), excluding VAT. Eligibility for a three-register production contract is an input, kept as a scenario.
 
-`python ../DataOpen/update_probe_agreement.py` updates the FWI association/agreement statistics from the local pinned snapshot. `build_control_visuals.py` calls the same generator. Correlation and empirical dispersion lines are descriptive, with repeated pond observations; they are not a transfer estimator or validated population agreement limits.
+Alarm metrics report precision, event overlap, notification recall, delay, and false-alarm burden together. The anomaly benchmark uses 30 evaluation seeds separate from the development seed. Diagnostic labels are hypotheses about the synthetic fault. They are a screening rule for the numerical study.
 
-Paper 1 now has three standalone `.tex` files and `references.bib`. From the project root, `python build_manuscript_references.py --paper1` uses IEEEtran/BibTeX to embed bibliographies and regenerate the blind version. Existing table exporters can recreate `tables/*.tex`; manually reconcile regenerated numerical tables with the consolidated manuscript before using a new result set.
+Network results keep three calculations separate: an unslotted ALOHA formula for Poisson arrivals, a discrete-event check with heartbeat and event packets on one timeline, and a byte-level ring-buffer replay. FUOTA times are airtime bounds under an EU868 1% duty cycle and under an AS923 400 ms dwell with no 1% cap.
 
-No ESP32 or HIL measurement has been performed. The prospective protocol is in the Paper 1 supplementary and `ESP32_VALIDATION_PLAN_VI.md`.
+The public 48-pair probe comparison is computed in `DataOpen`, from the pinned local snapshot. `build_control_visuals.py` reuses that generator. Correlation and dispersion lines there describe the repeated pond observations in that snapshot.
+
+Regenerated numerical tables should be checked against the consolidated manuscript before a new result set replaces the tables already embedded in the `.tex` files. Small floating-point differences can appear across BLAS and NumPy builds. The unit tests lock pairing and the archived summaries in this folder.
