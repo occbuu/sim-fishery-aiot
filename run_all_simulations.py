@@ -107,6 +107,7 @@ def main():
         'robustness': ('sim_06_control_robustness.py', 'Control stress, identification and electricity'),
         'boundary': ('sim_07_transfer_boundary.py', 'Independent paired transfer-response map'),
         'blocks': ('sim_08_block_comparison.py', 'Cross forecast seeds and scenario banks at ratio 0.70'),
+        'replication': ('sim_09_replication.py', 'Three new 100-draw transfer-response banks'),
         'artifacts': ('build_control_artifacts.py', 'Primary control tables and transfer figure'),
         'visuals': ('build_control_visuals.py', 'Matched policy figures and supplementary structural/TOU evidence'),
     }
@@ -146,7 +147,8 @@ def main():
     master_manifest['files'].update(anomaly_cost='results/anomaly_cost_summary.json',
                                     robustness='results/control_robustness_summary.json',
                                     transfer_boundary='results/transfer_boundary_summary.json',
-                                    block_comparison='results/block_comparison_summary.json')
+                                    block_comparison='results/block_comparison_summary.json',
+                                    replication='results/replication_summary.json')
     manifest_path = write_manifest(master_manifest)
     print("=" * 72)
     print(f"SELECTED SIMULATIONS COMPLETED IN {master_manifest['runtime_seconds']} s")

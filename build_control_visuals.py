@@ -39,20 +39,11 @@ def closed_loop():
 
 def reference_disagreement():
     sys.path.insert(0,str(ROOT.parent/'DataOpen'))
+    from update_probe_agreement import main as update_agreement
     from analyze_open_boundaries import flyover
-    report=flyover(include_pairs=True);frame=pd.DataFrame(report.pop('pairs'))
-    frame.to_csv(OUT/'fwi_reference_pairs.csv',index=False)
-    fig,(ax,bx)=plt.subplots(1,2,figsize=(8.6,3.7))
-    for i,(pond,g) in enumerate(frame.groupby('pond',sort=True)):
-        ax.scatter(g.reference_do,g.monitor_do,s=24,alpha=.8,color=plt.get_cmap('tab20')(i%20))
-    low=float(frame[['reference_do','monitor_do']].min().min())-.3;high=float(frame[['reference_do','monitor_do']].max().max())+.3
-    ax.plot([low,high],[low,high],'k--',lw=.8);ax.set(xlim=(low,high),ylim=(low,high),xlabel='Handheld ProDSS DO (mg/L)',ylabel='Deployed-monitor DO (mg/L)',title='48 pairs / 17 pond labels')
-    edges=np.arange(np.floor(frame.signed_do.min())-.25,np.ceil(frame.signed_do.max())+.76,.5)
-    bx.hist(frame.signed_do,bins=edges,color='#4b849e',edgecolor='white');bx.axvline(0,c='k',ls=':',lw=.8)
-    bx.axvline(frame.signed_do.median(),color='#ac4827',ls='--',label=f'Median signed: {frame.signed_do.median():.2f}')
-    bx.set(xlabel='Monitor minus ProDSS (mg/L)',ylabel='Number of pairs',title=f'Median absolute difference: {frame.absolute_do.median():.2f} mg/L');bx.legend(fontsize=8)
-    for a in (ax,bx):a.grid(alpha=.15)
-    fig.tight_layout();fig.savefig(PAPER/'figures/field_reference_disagreement.pdf');plt.close(fig)
+    report=flyover(include_pairs=True)
+    pd.DataFrame(report.pop('pairs')).to_csv(OUT/'fwi_reference_pairs.csv',index=False)
+    report['agreement']=update_agreement()
     return report
 
 

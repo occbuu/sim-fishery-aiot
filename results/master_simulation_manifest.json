@@ -14,7 +14,9 @@
     "anomaly_cost": "results/anomaly_cost_summary.json",
     "robustness": "results/control_robustness_summary.json",
     "transfer_boundary": "results/transfer_boundary_summary.json",
-    "block_comparison": "results/block_comparison_summary.json"
+    "block_comparison": "results/block_comparison_summary.json",
+    "replication": "results/replication_summary.json",
+    "replication_trials": "results/replication_trials.csv"
   },
   "literature_audit_anchors": 15,
   "headline": {
@@ -51,5 +53,28 @@
   "executed_modules": [
     "artifacts"
   ],
-  "execution_scope": "partial; other outputs reused"
+  "execution_scope": "partial; other outputs reused",
+  "additional_review_runs": [
+    {
+      "date": "2026-10-28",
+      "module": "sim_09_replication.py",
+      "seed": 20261028,
+      "bank_offsets": [
+        12000,
+        13000,
+        14000
+      ],
+      "draws_per_bank": 100,
+      "gains": [
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        1.0
+      ],
+      "policy_rollouts": 3600,
+      "scope": "Additional sampling replication; original outputs retained"
+    }
+  ]
 }
