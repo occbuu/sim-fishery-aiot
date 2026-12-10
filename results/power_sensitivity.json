@@ -1,0 +1,22 @@
+{
+  "design": "27 unmeasured parameter combinations; efficiency anchor .85, efficiencies .75/.85/.95, startup 0/10/50 Wh per ON transition, idle 0/2/5 W. Start count bounded by floor/ceil(total transitions/2).",
+  "ranges": {
+    "PI": {
+      "minimum": 29.903596491228072,
+      "maximum": 49.93526388888889
+    },
+    "alarm": {
+      "minimum": 339.9353801169591,
+      "maximum": 443.0196759259259
+    },
+    "scheduled_veto": {
+      "minimum": 348.74406432748543,
+      "maximum": 446.08996759259264
+    },
+    "veto": {
+      "minimum": 58.16137426900585,
+      "maximum": 78.28000462962963
+    }
+  },
+  "alarm_more_than_veto_all_settings": true
+}

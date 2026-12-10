@@ -1,0 +1,189 @@
+{
+  "run_id": "Rev1_ESP8266_20261210T034650Z",
+  "port": "COM7",
+  "board_label": "Rev1_ESP8266",
+  "device_info": "INFO,ESP8266,80,4194304,50720,288896,2974111",
+  "physical_board": true,
+  "seed": 20261030,
+  "fixture_count": 1016,
+  "mismatches": 0,
+  "faults": [
+    {
+      "test": "ERR,CHECKSUM",
+      "reply": "ERR,CHECKSUM",
+      "pass": true
+    },
+    {
+      "test": "ERR,OVERFLOW",
+      "reply": "ERR,OVERFLOW",
+      "pass": true
+    },
+    {
+      "test": "unknown_command",
+      "reply": "ERR,COMMAND",
+      "pass": true
+    },
+    {
+      "test": "host_silence_timeout",
+      "reply": "TIMEOUT,2000,1,1,1",
+      "pass": true
+    }
+  ],
+  "kernel_us": {
+    "median": 20.0,
+    "p95": 31.0,
+    "p99": 32.0,
+    "maximum": 157,
+    "zero_samples": 0
+  },
+  "host_roundtrip_ms": {
+    "median": 9.4154,
+    "p99": 10.01202
+  },
+  "free_heap_min": 50720,
+  "benchmarks": [
+    {
+      "calls": 10000,
+      "elapsed_us": 507192,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.8674
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507142,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.6143
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507164,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.7589
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507114,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.6724
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507200,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.7092
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507090,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.6717
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507148,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.5192
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507141,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.6755
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507165,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.7276
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507114,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 514.3921
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507192,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 514.5305
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507122,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 514.1026
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507141,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 514.2156
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507141,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.8892
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507164,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.6226
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507114,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.7611
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507192,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.8368
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507114,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 513.7039
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507165,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 514.6037
+    },
+    {
+      "calls": 10000,
+      "elapsed_us": 507117,
+      "free_heap": 50720,
+      "checksum": 14669,
+      "host_roundtrip_ms": 514.4554
+    }
+  ],
+  "failures": [],
+  "scope": "Serial decision-kernel conformance and board-reported timing/heap. Bias estimate and forecast are host-supplied test inputs; no onboard estimator/forecaster, full pond HIL, external timing/power measurement, wet sensor or relay test. Benchmark elapsed includes periodic yield; single-call micros has finite resolution.",
+  "firmware_source_sha256": "b8020fe8849ca38e47de39362f48ec2801391859930abb2f91434a340b87ee58"
+}

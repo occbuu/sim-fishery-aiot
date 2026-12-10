@@ -1,0 +1,65 @@
+esptool.py v4.5.1
+Serial port COM5
+Connecting...
+Chip is ESP32-S3 (revision v0.2)
+Features: WiFi, BLE
+Crystal is 40MHz
+MAC: 7c:e8:b1:a3:f3:64
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 2000000
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x000befff...
+Compressed 14032 bytes to 9808...
+Writing at 0x00000000... (100 %)
+Wrote 14032 bytes (9808 compressed) at 0x00000000 in 0.1 seconds (effective 1027.4 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 146...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (146 compressed) at 0x00008000 in 0.0 seconds (effective 1966.1 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 47...
+Writing at 0x0000e000... (100 %)
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (effective 2730.6 kbit/s)...
+Hash of data verified.
+Compressed 714720 bytes to 469598...
+Writing at 0x00010000... (3 %)
+Writing at 0x0001c162... (6 %)
+Writing at 0x00027815... (10 %)
+Writing at 0x0003054f... (13 %)
+Writing at 0x00036002... (17 %)
+Writing at 0x0003b93e... (20 %)
+Writing at 0x00041019... (24 %)
+Writing at 0x00046146... (27 %)
+Writing at 0x0004b2a0... (31 %)
+Writing at 0x00050129... (34 %)
+Writing at 0x00055021... (37 %)
+Writing at 0x00059f4a... (41 %)
+Writing at 0x0005f245... (44 %)
+Writing at 0x0006424b... (48 %)
+Writing at 0x00069c55... (51 %)
+Writing at 0x0006f0e0... (55 %)
+Writing at 0x00073f89... (58 %)
+Writing at 0x00078ff6... (62 %)
+Writing at 0x0007e11f... (65 %)
+Writing at 0x000833c0... (68 %)
+Writing at 0x000888fd... (72 %)
+Writing at 0x0008e556... (75 %)
+Writing at 0x000939c4... (79 %)
+Writing at 0x00099287... (82 %)
+Writing at 0x000a00c1... (86 %)
+Writing at 0x000a83bb... (89 %)
+Writing at 0x000afa04... (93 %)
+Writing at 0x000b5158... (96 %)
+Writing at 0x000ba7c5... (100 %)
+Wrote 714720 bytes (469598 compressed) at 0x00010000 in 5.2 seconds (effective 1101.8 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+

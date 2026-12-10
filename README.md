@@ -134,3 +134,12 @@ Network results keep three calculations separate: an unslotted ALOHA formula for
 The public 48-pair probe comparison is computed in `DataOpen`, from the pinned local snapshot. `build_control_visuals.py` reuses that generator. Correlation and dispersion lines there describe the repeated pond observations in that snapshot.
 
 Regenerated numerical tables should be checked against the consolidated manuscript before a new result set replaces the tables already embedded in the `.tex` files. Small floating-point differences can appear across BLAS and NumPy builds. The unit tests lock pairing and the archived summaries in this folder.
+
+
+## IEEE Access Rev1 (10 December 2026)
+
+The revision code is merged into this directory: `run_revision.py`, `match_runtime.py`, `extended_power.py`, `render_figures.py`, and `schedule.py`; see `README_VI.txt`. Physical-board firmware and host tools are in `hardware/`, numerical outputs in `results/`, and numerical/onboard-HIL logs in `logs/`. Kernel serial-conformance logs/results remain in `hardware/logs/` and `hardware/results/`. The revision TOU output is `results/revision_tou_trials.csv`; `results/tou_trials.csv` retains the submitted experiment. They cover the exact 300-draw matched-rate ablation, same-history negative-estimate suppression, zero-bias residual occupancy, common-target persistence, a declared PI comparator, calibration-frozen and retrospectively runtime-matched pre-dawn schedules, switching/TOU/electrical sensitivities, bottom-probe placement and internal plant/membrane refinement. Opt-in scenario keys preserve the submitted simulator defaults. Original `results/` files are retained.
+
+Both MAC-verified physical boards were backed up, erased and flashed with the new onboard ridge/estimator firmware. Four accelerated 72-hour numerical-plant loops per board apply returned MCU commands and retain per-step comparisons. Serial fault/conformance checks are separate. These are not wet-pond, relay or power measurements. Full-flash recovery images are local-only and excluded from public packages. The complete suite has 28 passing tests. No remote publication is performed by these scripts.
+
+Path migration for historical logs/manuscript snapshots is recorded in `MIGRATION_PATHS.json`. Historical command logs retain their exact original text.

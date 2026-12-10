@@ -1,0 +1,2 @@
+esp8266 erased, spot-checked blank, flashed with verified image hashes
+esp32s3 erased, spot-checked blank, flashed with verified image hashes

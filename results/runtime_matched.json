@@ -1,0 +1,18 @@
+{
+  "selection": "Retrospective aggregate runtime matching only; first k trial IDs receive longer window, remaining IDs shorter. Oxygen outcomes not used for selection.",
+  "short_steps": 66,
+  "long_steps": 67,
+  "long_trials": 30,
+  "target_runtime_h": 172.69444444444446,
+  "residual_runtime_difference_h": -0.05277777777783399,
+  "means": {
+    "trial": 14.5,
+    "width_steps": 67.0,
+    "hypoxia_hours": 0.030555555555555555,
+    "severity_mg_l_h": 0.002269434938767393,
+    "aer_hours": 172.64166666666662,
+    "energy_kwh": 379.81166666666667,
+    "switches": 66.13333333333334,
+    "loss_usd": 48.226137485741475
+  }
+}

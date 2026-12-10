@@ -1,0 +1,34 @@
+{
+  "n": 300,
+  "nominal_minus_hysteresis": {
+    "n": 300,
+    "mean": 4.686944444444445,
+    "ci95": [
+      3.8152222222222227,
+      5.5578125
+    ]
+  },
+  "matched_minus_hysteresis": {
+    "n": 300,
+    "mean": -11.763611111111112,
+    "ci95": [
+      -12.589506944444445,
+      -10.971354166666668
+    ]
+  },
+  "removed_by_matching": {
+    "n": 300,
+    "mean": 16.450555555555553,
+    "ci95": [
+      15.38940972222222,
+      17.507805555555553
+    ]
+  },
+  "extra_hypoxia_draws": 216,
+  "extra_draws_negative": 216,
+  "extra_draws_suppression": 216,
+  "conditional_mean_negative_fraction": 0.8223356184057654,
+  "conditional_mean_suppression_h": 37.68788580246913,
+  "conditional_mean_suppression_hypoxia_h": 11.23341049382716,
+  "note": "Raw hysteresis replay uses the gate observation history; it is not a separately evolved pond. Matching uses oracle true transfer only for attribution; lag and demand mismatch remain."
+}

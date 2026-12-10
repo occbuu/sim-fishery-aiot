@@ -1,0 +1,208 @@
+[
+  {
+    "label": "esp8266_identity",
+    "start_utc": "2026-12-10T03:41:11.590742+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM7",
+      "--baud",
+      "921600",
+      "--chip",
+      "esp8266",
+      "chip_id"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp8266_erase",
+    "start_utc": "2026-12-10T03:41:13.118820+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM7",
+      "--baud",
+      "921600",
+      "--chip",
+      "esp8266",
+      "erase_flash"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp8266_erased_read_0",
+    "start_utc": "2026-12-10T03:41:17.526657+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM7",
+      "--baud",
+      "921600",
+      "--chip",
+      "esp8266",
+      "read_flash",
+      "0x0",
+      "0x10000",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\backups\\esp8266_erased_0.bin"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp8266_erased_read_3f0000",
+    "start_utc": "2026-12-10T03:41:19.858389+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM7",
+      "--baud",
+      "921600",
+      "--chip",
+      "esp8266",
+      "read_flash",
+      "0x3f0000",
+      "0x10000",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\backups\\esp8266_erased_3f0000.bin"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp8266_flash",
+    "start_utc": "2026-12-10T03:41:22.214535+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM7",
+      "--baud",
+      "921600",
+      "--chip",
+      "esp8266",
+      "write_flash",
+      "--flash_mode",
+      "dio",
+      "--flash_size",
+      "4MB",
+      "0x0",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\firmware\\artifacts\\esp8266_4m\\firmware.bin"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp32s3_identity",
+    "start_utc": "2026-12-10T03:41:27.013644+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM5",
+      "--baud",
+      "2000000",
+      "--chip",
+      "esp32s3",
+      "chip_id"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp32s3_security",
+    "start_utc": "2026-12-10T03:41:28.168696+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM5",
+      "--baud",
+      "2000000",
+      "--chip",
+      "esp32s3",
+      "get_security_info"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp32s3_erase",
+    "start_utc": "2026-12-10T03:41:29.172100+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM5",
+      "--baud",
+      "2000000",
+      "--chip",
+      "esp32s3",
+      "erase_flash"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp32s3_erased_read_0",
+    "start_utc": "2026-12-10T03:41:35.088310+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM5",
+      "--baud",
+      "2000000",
+      "--chip",
+      "esp32s3",
+      "read_flash",
+      "0x0",
+      "0x10000",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\backups\\esp32s3_erased_0.bin"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp32s3_erased_read_ff0000",
+    "start_utc": "2026-12-10T03:41:36.747458+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM5",
+      "--baud",
+      "2000000",
+      "--chip",
+      "esp32s3",
+      "read_flash",
+      "0xff0000",
+      "0x10000",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\backups\\esp32s3_erased_ff0000.bin"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "esp32s3_flash",
+    "start_utc": "2026-12-10T03:41:38.388677+00:00",
+    "command": [
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-venv\\Scripts\\python.exe",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\.tooling\\platformio-core\\packages\\tool-esptoolpy\\esptool.py",
+      "--port",
+      "COM5",
+      "--baud",
+      "2000000",
+      "--chip",
+      "esp32s3",
+      "write_flash",
+      "--flash_mode",
+      "dio",
+      "--flash_size",
+      "16MB",
+      "0x0",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\firmware\\artifacts\\esp32s3_16m\\bootloader.bin",
+      "0x8000",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\firmware\\artifacts\\esp32s3_16m\\partitions.bin",
+      "0xe000",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\firmware\\artifacts\\esp32s3_16m\\boot_app0.bin",
+      "0x10000",
+      "C:\\OccBuu\\Paper2026\\10_AIoT_Fishery_Review\\simulateCode\\rev1\\hardware\\firmware\\artifacts\\esp32s3_16m\\firmware.bin"
+    ],
+    "exit_code": 0
+  }
+]

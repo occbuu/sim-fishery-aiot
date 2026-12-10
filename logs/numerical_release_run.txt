@@ -1,0 +1,11 @@
+attribution bank 12000
+attribution bank 13000
+attribution bank 14000
+Frozen scheduled width 5.75
+secondary 5 /30
+secondary 10 /30
+secondary 15 /30
+secondary 20 /30
+secondary 25 /30
+secondary 30 /30
+Revision experiments complete

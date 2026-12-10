@@ -1,0 +1,71 @@
+{
+  "board": "esp8266",
+  "port": "COM7",
+  "device_info": "INFO,ESP8266,80,4194304,51096,288896,2974111",
+  "runs": [
+    {
+      "gain": 0.7,
+      "mode": 0,
+      "frames": 863,
+      "command_mismatches": 0,
+      "max_forecast_error": 1.1963763313360687e-12,
+      "max_bias_error": 1.7763568394002505e-14,
+      "hypoxia_h": 0.0,
+      "energy_proxy_kwh": 2.75,
+      "scope": "72-hour numerical plant; actual returned MCU command drives each subsequent interval"
+    },
+    {
+      "gain": 0.7,
+      "mode": 1,
+      "frames": 863,
+      "command_mismatches": 0,
+      "max_forecast_error": 1.1963763313360687e-12,
+      "max_bias_error": 1.7763568394002505e-14,
+      "hypoxia_h": 0.0,
+      "energy_proxy_kwh": 2.75,
+      "scope": "72-hour numerical plant; actual returned MCU command drives each subsequent interval"
+    },
+    {
+      "gain": 1.0,
+      "mode": 0,
+      "frames": 863,
+      "command_mismatches": 0,
+      "max_forecast_error": 1.1750600492632657e-12,
+      "max_bias_error": 9.171552406428418e-13,
+      "hypoxia_h": 0.0,
+      "energy_proxy_kwh": 2.75,
+      "scope": "72-hour numerical plant; actual returned MCU command drives each subsequent interval"
+    },
+    {
+      "gain": 1.0,
+      "mode": 1,
+      "frames": 863,
+      "command_mismatches": 0,
+      "max_forecast_error": 1.1750600492632657e-12,
+      "max_bias_error": 9.171552406428418e-13,
+      "hypoxia_h": 0.0,
+      "energy_proxy_kwh": 2.75,
+      "scope": "72-hour numerical plant; actual returned MCU command drives each subsequent interval"
+    }
+  ],
+  "frames": 3452,
+  "command_mismatches": 0,
+  "max_forecast_error": 1.1963763313360687e-12,
+  "max_bias_error": 9.171552406428418e-13,
+  "kernel_us_quantiles": [
+    275.0,
+    287.0,
+    301.0,
+    471.0
+  ],
+  "minimum_observed_heap": 50720,
+  "rtt_ms_quantiles": [
+    14.26425,
+    14.608745,
+    14.792952,
+    17.8963
+  ],
+  "firmware_sha256": "b8020fe8849ca38e47de39362f48ec2801391859930abb2f91434a340b87ee58",
+  "pass_all": true,
+  "limitations": "Single physical board per family. Accelerated simulation clock; no physical DO sensor, relay, external power/deadline measurement or 30-day soak. S and clock supplied by host; forecast/bias calculated on board."
+}

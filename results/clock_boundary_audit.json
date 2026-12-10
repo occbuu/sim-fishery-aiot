@@ -1,0 +1,9 @@
+{
+  "issue": "Floating hour modulo dropped boundary slots for non-binary hour fractions; final window logic uses integer sample indices.",
+  "final_window_steps": 67,
+  "final_start": "00:25",
+  "final_end": "06:00",
+  "all_30_draws_same_window": true,
+  "selection": "runtime only, not oxygen outcomes",
+  "calibration_grid": "4 to 6 h in 0.25 h increments. Earlier 6.25/6.5 labels were duplicate midnight-clipped 6 h settings; duplicate labels removed, selected 5.75 h and its outcomes unchanged."
+}

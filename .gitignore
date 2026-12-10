@@ -6,3 +6,7 @@ venv/
 *.egg-info/
 .DS_Store
 Thumbs.db
+
+# Private flash recovery images and generated firmware builds
+hardware/backups/
+hardware/firmware/.pio/

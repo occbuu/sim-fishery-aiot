@@ -295,7 +295,13 @@ def rollout(scenario, policy, clean_interval_days, coef, supervisor=None):
         resp = R_NOM + 0.06 * np.sin(2 * np.pi * (h - 15.0) / 24.0)
         transfer = KLA_NOM + k_aer * aerator_on
         if bottom is None:
-            dx = (photo - resp + transfer * (do_sat[k] - x[k - 1])) * DT_HOURS + proc[k]
+            # Rev1 refinement keeps the five-minute control/noise grid fixed.
+            # The same additive interval disturbance is spread over substeps.
+            substeps = int(scenario.get('plant_substeps', 1))
+            state = x[k-1]
+            for _ in range(substeps):
+                state += ((photo-resp+transfer*(do_sat[k]-state))*DT_HOURS+proc[k])/substeps
+            dx = ((photo-resp+transfer*(do_sat[k]-x[k-1]))*DT_HOURS+proc[k]) if substeps == 1 else state-x[k-1]
         else:
             exchange=scenario['two_layer_exchange']*(bottom[k-1]-x[k-1])
             dx = (2*photo-resp+2*transfer*(do_sat[k]-x[k-1])+exchange)*DT_HOURS+proc[k]
@@ -303,12 +309,22 @@ def rollout(scenario, policy, clean_interval_days, coef, supervisor=None):
         xk = x[k - 1] + dx
         x[k] = float(np.clip(xk, 0.8, 14.0))
 
+        sensed = bottom[k] if bottom is not None and scenario.get('probe_depth') == 'bottom' else x[k]
         if cleaned:
-            x_lag[k] = x[k]
+            x_lag[k] = sensed
         else:
             tau = min(TAU_CAP, TAU0 + ALPHA_TAU * time_since_clean)
             alpha = DT_HOURS / (tau + DT_HOURS)
-            x_lag[k] = x_lag[k - 1] + alpha * (x[k] - x_lag[k - 1])
+            x_lag[k] = x_lag[k - 1] + alpha * (sensed - x_lag[k - 1])
+            sensor_substeps = int(scenario.get('sensor_substeps', 1))
+            if sensor_substeps > 1:
+                lag = x_lag[k-1]
+                previous_sensed = bottom[k-1] if bottom is not None and scenario.get('probe_depth') == 'bottom' else x[k-1]
+                small_alpha = (DT_HOURS/sensor_substeps)/(tau+DT_HOURS/sensor_substeps)
+                for j in range(1,sensor_substeps+1):
+                    interpolated = previous_sensed+(sensed-previous_sensed)*j/sensor_substeps
+                    lag += small_alpha*(interpolated-lag)
+                x_lag[k] = lag
 
         bias = sign * B_MAX * (1.0 - np.exp(-lam * time_since_clean))
         b[k] = bias
@@ -344,7 +360,7 @@ def rollout(scenario, policy, clean_interval_days, coef, supervisor=None):
             and t_on >= 1.25
             and day != last_update_day
         ):
-            k_hat = KLA_NOM + KAER_NOM
+            k_hat = KLA_NOM + scenario.get('estimator_k_aer', KAER_NOM)
             dt_seg = t_on - FIT_SKIP_H
             decay = np.exp(-k_hat * dt_seg)
             denom = 1.0 - decay

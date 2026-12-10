@@ -1,0 +1,393 @@
+{
+  "note": "Rev1 sources merged into simulateCode on 2026-12-10. Historical logs and older manuscript snapshots retain their original recorded paths. Original measurements are unchanged. The two distinct TOU datasets are both retained.",
+  "file_mapping": [
+    {
+      "before": "rev1/extended_power.py",
+      "after": "extended_power.py"
+    },
+    {
+      "before": "rev1/finalize_provenance.py",
+      "after": "finalize_provenance.py"
+    },
+    {
+      "before": "rev1/match_runtime.py",
+      "after": "match_runtime.py"
+    },
+    {
+      "before": "rev1/README_VI.txt",
+      "after": "README_VI.txt"
+    },
+    {
+      "before": "rev1/render_figures.py",
+      "after": "render_figures.py"
+    },
+    {
+      "before": "rev1/requirements-hardware.txt",
+      "after": "requirements-hardware.txt"
+    },
+    {
+      "before": "rev1/requirements-tested.txt",
+      "after": "requirements-tested.txt"
+    },
+    {
+      "before": "rev1/run_revision.py",
+      "after": "run_revision.py"
+    },
+    {
+      "before": "rev1/schedule.py",
+      "after": "schedule.py"
+    },
+    {
+      "before": "rev1/hardware/flash_revision.py",
+      "after": "hardware/flash_revision.py"
+    },
+    {
+      "before": "rev1/hardware/test_onboard.py",
+      "after": "hardware/test_onboard.py"
+    },
+    {
+      "before": "rev1/logs/backup_8266.txt",
+      "after": "logs/backup_8266.txt"
+    },
+    {
+      "before": "rev1/logs/backup_s3.txt",
+      "after": "logs/backup_s3.txt"
+    },
+    {
+      "before": "rev1/logs/build_8266.txt",
+      "after": "logs/build_8266.txt"
+    },
+    {
+      "before": "rev1/logs/build_s3.txt",
+      "after": "logs/build_s3.txt"
+    },
+    {
+      "before": "rev1/logs/COM5_chip_id.txt",
+      "after": "logs/COM5_chip_id.txt"
+    },
+    {
+      "before": "rev1/logs/COM7_chip_id.txt",
+      "after": "logs/COM7_chip_id.txt"
+    },
+    {
+      "before": "rev1/logs/convergence_run.txt",
+      "after": "logs/convergence_run.txt"
+    },
+    {
+      "before": "rev1/logs/esp32s3_erase.txt",
+      "after": "logs/esp32s3_erase.txt"
+    },
+    {
+      "before": "rev1/logs/esp32s3_erased_read_0.txt",
+      "after": "logs/esp32s3_erased_read_0.txt"
+    },
+    {
+      "before": "rev1/logs/esp32s3_erased_read_ff0000.txt",
+      "after": "logs/esp32s3_erased_read_ff0000.txt"
+    },
+    {
+      "before": "rev1/logs/esp32s3_flash.txt",
+      "after": "logs/esp32s3_flash.txt"
+    },
+    {
+      "before": "rev1/logs/esp32s3_identity.txt",
+      "after": "logs/esp32s3_identity.txt"
+    },
+    {
+      "before": "rev1/logs/esp32s3_onboard_serial.jsonl",
+      "after": "logs/esp32s3_onboard_serial.jsonl"
+    },
+    {
+      "before": "rev1/logs/esp32s3_security.txt",
+      "after": "logs/esp32s3_security.txt"
+    },
+    {
+      "before": "rev1/logs/esp8266_erase.txt",
+      "after": "logs/esp8266_erase.txt"
+    },
+    {
+      "before": "rev1/logs/esp8266_erased_read_0.txt",
+      "after": "logs/esp8266_erased_read_0.txt"
+    },
+    {
+      "before": "rev1/logs/esp8266_erased_read_3f0000.txt",
+      "after": "logs/esp8266_erased_read_3f0000.txt"
+    },
+    {
+      "before": "rev1/logs/esp8266_flash.txt",
+      "after": "logs/esp8266_flash.txt"
+    },
+    {
+      "before": "rev1/logs/esp8266_identity.txt",
+      "after": "logs/esp8266_identity.txt"
+    },
+    {
+      "before": "rev1/logs/esp8266_onboard_serial.jsonl",
+      "after": "logs/esp8266_onboard_serial.jsonl"
+    },
+    {
+      "before": "rev1/logs/figures.txt",
+      "after": "logs/figures.txt"
+    },
+    {
+      "before": "rev1/logs/flash_revision.txt",
+      "after": "logs/flash_revision.txt"
+    },
+    {
+      "before": "rev1/logs/numerical_release_run.txt",
+      "after": "logs/numerical_release_run.txt"
+    },
+    {
+      "before": "rev1/logs/numerical_run.txt",
+      "after": "logs/numerical_run.txt"
+    },
+    {
+      "before": "rev1/logs/onboard_8266.txt",
+      "after": "logs/onboard_8266.txt"
+    },
+    {
+      "before": "rev1/logs/onboard_s3.txt",
+      "after": "logs/onboard_s3.txt"
+    },
+    {
+      "before": "rev1/logs/runtime_match.txt",
+      "after": "logs/runtime_match.txt"
+    },
+    {
+      "before": "rev1/logs/serial_fault_8266.txt",
+      "after": "logs/serial_fault_8266.txt"
+    },
+    {
+      "before": "rev1/logs/serial_fault_s3.txt",
+      "after": "logs/serial_fault_s3.txt"
+    },
+    {
+      "before": "rev1/logs/unit_tests.txt",
+      "after": "logs/unit_tests.txt"
+    },
+    {
+      "before": "rev1/results/attribution.json",
+      "after": "results/attribution.json"
+    },
+    {
+      "before": "rev1/results/attribution_trials.csv",
+      "after": "results/attribution_trials.csv"
+    },
+    {
+      "before": "rev1/results/backup_manifest.json",
+      "after": "results/backup_manifest.json"
+    },
+    {
+      "before": "rev1/results/clock_boundary_audit.json",
+      "after": "results/clock_boundary_audit.json"
+    },
+    {
+      "before": "rev1/results/comparators_trials.csv",
+      "after": "results/comparators_trials.csv"
+    },
+    {
+      "before": "rev1/results/convergence_trials.csv",
+      "after": "results/convergence_trials.csv"
+    },
+    {
+      "before": "rev1/results/esp32s3_onboard_samples.csv",
+      "after": "results/esp32s3_onboard_samples.csv"
+    },
+    {
+      "before": "rev1/results/esp32s3_onboard_summary.json",
+      "after": "results/esp32s3_onboard_summary.json"
+    },
+    {
+      "before": "rev1/results/esp8266_onboard_samples.csv",
+      "after": "results/esp8266_onboard_samples.csv"
+    },
+    {
+      "before": "rev1/results/esp8266_onboard_summary.json",
+      "after": "results/esp8266_onboard_summary.json"
+    },
+    {
+      "before": "rev1/results/field.json",
+      "after": "results/field.json"
+    },
+    {
+      "before": "rev1/results/field_decisions.csv",
+      "after": "results/field_decisions.csv"
+    },
+    {
+      "before": "rev1/results/flash_commands.json",
+      "after": "results/flash_commands.json"
+    },
+    {
+      "before": "rev1/results/forecast.json",
+      "after": "results/forecast.json"
+    },
+    {
+      "before": "rev1/results/forecast_holdout.csv",
+      "after": "results/forecast_holdout.csv"
+    },
+    {
+      "before": "rev1/results/power_sensitivity.csv",
+      "after": "results/power_sensitivity.csv"
+    },
+    {
+      "before": "rev1/results/power_sensitivity.json",
+      "after": "results/power_sensitivity.json"
+    },
+    {
+      "before": "rev1/results/power_sensitivity_means.csv",
+      "after": "results/power_sensitivity_means.csv"
+    },
+    {
+      "before": "rev1/results/provenance_manifest.json",
+      "after": "results/provenance_manifest.json"
+    },
+    {
+      "before": "rev1/results/purged_forecast.json",
+      "after": "results/purged_forecast.json"
+    },
+    {
+      "before": "rev1/results/runtime_matched.json",
+      "after": "results/runtime_matched.json"
+    },
+    {
+      "before": "rev1/results/runtime_matched_trials.csv",
+      "after": "results/runtime_matched_trials.csv"
+    },
+    {
+      "before": "rev1/results/runtime_match_candidates.csv",
+      "after": "results/runtime_match_candidates.csv"
+    },
+    {
+      "before": "rev1/results/run_manifest.json",
+      "after": "results/run_manifest.json"
+    },
+    {
+      "before": "rev1/results/run_manifest_initial.json",
+      "after": "results/run_manifest_initial.json"
+    },
+    {
+      "before": "rev1/results/run_manifest_release.json",
+      "after": "results/run_manifest_release.json"
+    },
+    {
+      "before": "rev1/results/schedule_calibration.csv",
+      "after": "results/schedule_calibration.csv"
+    },
+    {
+      "before": "rev1/results/secondary.json",
+      "after": "results/secondary.json"
+    },
+    {
+      "before": "rev1/results/spatial_trials.csv",
+      "after": "results/spatial_trials.csv"
+    },
+    {
+      "before": "rev1/results/switch_accounting.json",
+      "after": "results/switch_accounting.json"
+    },
+    {
+      "before": "rev1/results/tou_trials.csv",
+      "after": "results/revision_tou_trials.csv"
+    },
+    {
+      "before": "rev1/results/zero_bias_trials.csv",
+      "after": "results/zero_bias_trials.csv"
+    },
+    {
+      "before": "rev1/hardware/backups/esp32s3_before_rev1.bin",
+      "after": "hardware/backups/esp32s3_before_rev1.bin"
+    },
+    {
+      "before": "rev1/hardware/backups/esp32s3_erased_0.bin",
+      "after": "hardware/backups/esp32s3_erased_0.bin"
+    },
+    {
+      "before": "rev1/hardware/backups/esp32s3_erased_ff0000.bin",
+      "after": "hardware/backups/esp32s3_erased_ff0000.bin"
+    },
+    {
+      "before": "rev1/hardware/backups/esp8266_before_rev1.bin",
+      "after": "hardware/backups/esp8266_before_rev1.bin"
+    },
+    {
+      "before": "rev1/hardware/backups/esp8266_erased_0.bin",
+      "after": "hardware/backups/esp8266_erased_0.bin"
+    },
+    {
+      "before": "rev1/hardware/backups/esp8266_erased_3f0000.bin",
+      "after": "hardware/backups/esp8266_erased_3f0000.bin"
+    },
+    {
+      "before": "rev1/hardware/firmware/platformio.ini",
+      "after": "hardware/firmware/platformio.ini"
+    },
+    {
+      "before": "rev1/hardware/host/collect_serial.py",
+      "after": "hardware/host/collect_serial.py"
+    },
+    {
+      "before": "rev1/hardware/logs/Rev1_ESP32S3_20261210T034713Z_serial.jsonl",
+      "after": "hardware/logs/Rev1_ESP32S3_20261210T034713Z_serial.jsonl"
+    },
+    {
+      "before": "rev1/hardware/logs/Rev1_ESP8266_20261210T034650Z_serial.jsonl",
+      "after": "hardware/logs/Rev1_ESP8266_20261210T034650Z_serial.jsonl"
+    },
+    {
+      "before": "rev1/hardware/results/Rev1_ESP32S3_20261210T034713Z_fixture.json",
+      "after": "hardware/results/Rev1_ESP32S3_20261210T034713Z_fixture.json"
+    },
+    {
+      "before": "rev1/hardware/results/Rev1_ESP32S3_20261210T034713Z_samples.csv",
+      "after": "hardware/results/Rev1_ESP32S3_20261210T034713Z_samples.csv"
+    },
+    {
+      "before": "rev1/hardware/results/Rev1_ESP32S3_20261210T034713Z_summary.json",
+      "after": "hardware/results/Rev1_ESP32S3_20261210T034713Z_summary.json"
+    },
+    {
+      "before": "rev1/hardware/results/Rev1_ESP8266_20261210T034650Z_fixture.json",
+      "after": "hardware/results/Rev1_ESP8266_20261210T034650Z_fixture.json"
+    },
+    {
+      "before": "rev1/hardware/results/Rev1_ESP8266_20261210T034650Z_samples.csv",
+      "after": "hardware/results/Rev1_ESP8266_20261210T034650Z_samples.csv"
+    },
+    {
+      "before": "rev1/hardware/results/Rev1_ESP8266_20261210T034650Z_summary.json",
+      "after": "hardware/results/Rev1_ESP8266_20261210T034650Z_summary.json"
+    },
+    {
+      "before": "rev1/hardware/firmware/src/main.cpp",
+      "after": "hardware/firmware/src/main.cpp"
+    },
+    {
+      "before": "rev1/hardware/firmware/artifacts/esp32s3_16m/bootloader.bin",
+      "after": "hardware/firmware/artifacts/esp32s3_16m/bootloader.bin"
+    },
+    {
+      "before": "rev1/hardware/firmware/artifacts/esp32s3_16m/boot_app0.bin",
+      "after": "hardware/firmware/artifacts/esp32s3_16m/boot_app0.bin"
+    },
+    {
+      "before": "rev1/hardware/firmware/artifacts/esp32s3_16m/firmware.bin",
+      "after": "hardware/firmware/artifacts/esp32s3_16m/firmware.bin"
+    },
+    {
+      "before": "rev1/hardware/firmware/artifacts/esp32s3_16m/firmware.elf",
+      "after": "hardware/firmware/artifacts/esp32s3_16m/firmware.elf"
+    },
+    {
+      "before": "rev1/hardware/firmware/artifacts/esp32s3_16m/partitions.bin",
+      "after": "hardware/firmware/artifacts/esp32s3_16m/partitions.bin"
+    },
+    {
+      "before": "rev1/hardware/firmware/artifacts/esp8266_4m/firmware.bin",
+      "after": "hardware/firmware/artifacts/esp8266_4m/firmware.bin"
+    },
+    {
+      "before": "rev1/hardware/firmware/artifacts/esp8266_4m/firmware.elf",
+      "after": "hardware/firmware/artifacts/esp8266_4m/firmware.elf"
+    }
+  ]
+}

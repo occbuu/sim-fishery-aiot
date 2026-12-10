@@ -1,0 +1,17 @@
+{
+  "n_train": 7444,
+  "n_holdout": 1148,
+  "purge_rows": 18,
+  "mae": 0.33945713015087553,
+  "rmse": 0.421445545254888,
+  "coefficients": [
+    0.36745366873844604,
+    1.029862258900313,
+    0.19400347008285607,
+    -0.29419010582139354,
+    0.16768297011128713,
+    -0.5826137526416487,
+    1.080753411586366
+  ],
+  "scope": "Separate sensitivity fit only. Original frozen baseline and all original outcomes unchanged. Purge ensures every training target precedes first holdout forecast origin."
+}

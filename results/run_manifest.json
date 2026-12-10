@@ -1,0 +1,7 @@
+{
+  "prepared_utc": "2026-12-10T06:27:33.009865+00:00",
+  "scope": "Final reproduction sources. Initial numerical run was followed by plant+membrane refinement, runtime-only matching, electrical sensitivity, purged-holdout sensitivity and physical-board runs. A final complete numerical rerun is recorded in logs/numerical_release_run.txt and results/run_manifest_release.json. Initial run manifest is preserved separately; final hashes identify the reproduction version.",
+  "seed": 20261210,
+  "script_sha256": "ad2f8546d8d874db21f885abea690eb1f8a61dc8e750abe60dcca63b9e935636",
+  "simulator_sha256": "e4527bd17f717d81f3238407f98a7513b96ce13ef3ebba0a4f27e38627eb7c29"
+}

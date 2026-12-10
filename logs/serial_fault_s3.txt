@@ -1,0 +1,46 @@
+{
+  "run_id": "Rev1_ESP32S3_20261210T034713Z",
+  "port": "COM5",
+  "board_label": "Rev1_ESP32S3",
+  "device_info": "INFO,ESP32-S3,240,16777216,341196,714720,0",
+  "physical_board": true,
+  "seed": 20261030,
+  "fixture_count": 1016,
+  "mismatches": 0,
+  "faults": [
+    {
+      "test": "ERR,CHECKSUM",
+      "reply": "ERR,CHECKSUM",
+      "pass": true
+    },
+    {
+      "test": "ERR,OVERFLOW",
+      "reply": "ERR,OVERFLOW",
+      "pass": true
+    },
+    {
+      "test": "unknown_command",
+      "reply": "ERR,COMMAND",
+      "pass": true
+    },
+    {
+      "test": "host_silence_timeout",
+      "reply": "TIMEOUT,2000,1,1,1",
+      "pass": true
+    }
+  ],
+  "kernel_us": {
+    "median": 17.0,
+    "p95": 20.0,
+    "p99": 24.0,
+    "maximum": 57,
+    "zero_samples": 0
+  },
+  "host_roundtrip_ms": {
+    "median": 9.479849999999999,
+    "p99": 10.661515
+  },
+  "free_heap_min": 341196,
+  "scope": "Serial decision-kernel conformance and board-reported timing/heap. Bias estimate and forecast are host-supplied test inputs; no onboard estimator/forecaster, full pond HIL, external timing/power measurement, wet sensor or relay test. Benchmark elapsed includes periodic yield; single-call micros has finite resolution.",
+  "firmware_source_sha256": "b8020fe8849ca38e47de39362f48ec2801391859930abb2f91434a340b87ee58"
+}

@@ -1,0 +1,16 @@
+esptool.py v4.5.1
+Serial port COM5
+Connecting....
+Chip is ESP32-S3 (revision v0.2)
+Features: WiFi, BLE
+Crystal is 40MHz
+MAC: 7c:e8:b1:a3:f3:64
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 2000000
+Changed.
+Warning: ESP32-S3 has no Chip ID. Reading MAC instead.
+MAC: 7c:e8:b1:a3:f3:64
+Hard resetting via RTS pin...
+
