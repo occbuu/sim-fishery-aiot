@@ -2,18 +2,20 @@
 
 Companion code for the paper *Oxygen-Transfer Mismatch and Alarm-Driven Energy Costs in Aquaculture Aeration: A Paired Numerical Control Study*.
 
-Manuscript: `../Paper1_FisheryAIoT_V3/Paper_FisheryAIoT_V3.tex`.  
-Supplementary material: `../Paper1_FisheryAIoT_V3/supplementary.tex`.  
-Blind manuscript: `../Paper1_FisheryAIoT_V3/Paper_FisheryAIoT_V3_blind.tex`.
+Current IEEE Access Rev1 manuscript and Supplement (in the complete companion workspace/package):
+`../Paper1/IEEEAccess/Rev1/IEEEAccess_Rev1_MainManuscript_LaTeX/Paper_FisheryAIoT_IEEEAccess_Rev1.tex`
+and `../Paper1/IEEEAccess/Rev1/IEEEAccess_Rev1_MainManuscript_LaTeX/supplementary_Rev1.tex`.
 
-The scripts reproduce seeded scenario calculations: a mechanistic dissolved-oxygen (DO) pond model, paired aeration policies, a LoRaWAN packet-delivery check, a five-year cost model, a synthetic alarm benchmark, and later sampling checks of the transfer-gain contrast. Saved JSON and CSV files in `results/` are the numbers behind the manuscript tables. Published figures are in `../Paper1_FisheryAIoT_V3/figures/`.
+This GitHub repository contains the contents of `simulateCode/`: revision scripts such as `run_revision.py`, `match_runtime.py` and `extended_power.py` are at the repository root. The paper's `simulateCode/` prefix refers to the complete companion workspace/ZIP layout. Manuscript sources and external companion folders are supplied in that package, rather than assumed to be present in a standalone code clone. The numerical/firmware snapshot cited by the revision is commit `a2603f9`.
 
-Board logs for the ESP8266 and ESP32-S3 decision-kernel checks are outside this folder, in `../Code/HardwareTests_20261030/`. The prospective hardware protocol is `../Paper1_FisheryAIoT_V3/ESP32_VALIDATION_PLAN_VI.md`.
+The scripts reproduce seeded scenario calculations: a mechanistic dissolved-oxygen (DO) pond model, paired aeration policies, a LoRaWAN packet-delivery check, a five-year cost model, a synthetic alarm benchmark, and later sampling checks of the transfer-gain contrast. Saved JSON and CSV files in `results/` are the numbers behind the manuscript tables. Current revision figures are in `../Paper1/IEEEAccess/Rev1/IEEEAccess_Rev1_MainManuscript_LaTeX/figures/` in the complete companion package.
+
+Current ESP8266 and ESP32-S3 firmware and conformance records are in `hardware/`; causal controller-HIL records are in `results/` and `logs/`. Earlier kernel records remain in the companion package under `../Code/HardwareTests_20261030/`. Completed and remaining validation are distinguished in the revision Supplement.
 
 ## What a reader can do
 
 1. Read the saved summaries in `results/` without rerunning anything.
-2. Run the 24 unit tests, which check pairing, seeds, and the archived summaries. They finished in under a second on Python 3.14.8.
+2. Run the 28 unit tests, which check pairing, seeds, and the archived summaries. They finished in under a second on Python 3.14.8.
 3. Regenerate one module, or the full suite. Control, robustness, the transfer map, the block cross, and the replication are the long jobs. A full pass can take well over an hour.
 
 Paths are resolved from each script, so the shell working directory does not matter. A rerun overwrites the matching files in `results/`. Modules that export LaTeX also overwrite tables, and some figures, under `../Paper1_FisheryAIoT_V3/` when that folder is present.
@@ -23,7 +25,8 @@ Paths are resolved from each script, so the shell working directory does not mat
 ```text
 10_AIoT_Fishery_Review/
   simulateCode/                      this folder
-  Paper1_FisheryAIoT_V3/             manuscript, figures/, tables/
+  Paper1/IEEEAccess/Rev1/            current manuscript and Supplement
+  Paper1_FisheryAIoT_V3/             legacy exports used by older generators
   DataOpen/                          public probe-agreement audit
   build_manuscript_references.py     IEEE bibliography builder
   Code/HardwareTests_20261030/       board logs, separate from these simulations
